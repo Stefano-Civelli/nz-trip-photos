@@ -1,0 +1,1313 @@
+{
+  "timezone": "Pacific/Auckland",
+  "days": [
+    {
+      "id": "nov18",
+      "date": "2026-11-18",
+      "title": "Arrive Queenstown",
+      "tonight": {
+        "name": "Queenstown",
+        "query": "Queenstown, New Zealand",
+        "lat": -45.03219,
+        "lon": 168.661
+      },
+      "steps": [
+        {
+          "time": "13:00",
+          "drive": false,
+          "text": "Arrive in Queenstown. Whoever lands first checks in (rooms are usually ready from 3 pm) and walks the lakefront and Queenstown Gardens, about 1 hr.",
+          "places": [
+            {
+              "name": "Queenstown Gardens",
+              "query": "Queenstown Gardens, Queenstown",
+              "lat": -45.03633,
+              "lon": 168.66171
+            }
+          ]
+        },
+        {
+          "time": "17:00",
+          "drive": false,
+          "text": "The last flight lands. The airport is in Frankton, ≈ 15–20 min from town by taxi or bus.",
+          "places": [
+            {
+              "name": "The airport",
+              "query": "Queenstown Airport",
+              "lat": -45.0193,
+              "lon": 168.74344
+            }
+          ]
+        },
+        {
+          "time": "17:45",
+          "drive": false,
+          "text": "Everyone at the hotel. Drop bags, freshen up.",
+          "places": []
+        },
+        {
+          "time": "18:30",
+          "drive": false,
+          "text": "Fergburger. The dinner queue can be long, so phone the order in about 20 min ahead.",
+          "places": [
+            {
+              "name": "Fergburger",
+              "query": "Fergburger, Shotover Street, Queenstown",
+              "lat": -45.03174,
+              "lon": 168.65946
+            }
+          ]
+        },
+        {
+          "time": "19:45",
+          "drive": false,
+          "text": "Skyline Gondola for the evening light and sunset (≈ 9:05 pm), about 1.5 hr.",
+          "places": [
+            {
+              "name": "Skyline Gondola",
+              "query": "Skyline Queenstown",
+              "lat": -45.03061,
+              "lon": 168.64039
+            }
+          ]
+        },
+        {
+          "time": "21:30",
+          "drive": false,
+          "text": "Bed. Jet lag will wake you around 4–5 am, which suits the days ahead.",
+          "places": []
+        }
+      ]
+    },
+    {
+      "id": "nov19",
+      "date": "2026-11-19",
+      "title": "Camper pickup · Bob's Cove · Glenorchy",
+      "tonight": {
+        "name": "Arrowtown",
+        "query": "Hampshire Holiday Parks Arrowtown",
+        "lat": -44.93981,
+        "lon": 168.82819
+      },
+      "steps": [
+        {
+          "time": "07:00",
+          "drive": false,
+          "text": "Wake, check out.",
+          "places": []
+        },
+        {
+          "time": "09:00",
+          "drive": false,
+          "text": "Collect the JUCY camper at Queenstown Airport. Paperwork and walkthrough take 45–75 min.",
+          "places": [
+            {
+              "name": "JUCY camper",
+              "query": "JUCY Car Rental and Campervan Hire Queenstown Airport, 52 Grant Road",
+              "lat": -45.0128,
+              "lon": 168.7432
+            }
+          ]
+        },
+        {
+          "time": "10:30",
+          "drive": false,
+          "text": "Big grocery shop in Frankton, including a picnic lunch, about 45 min.",
+          "places": [
+            {
+              "name": "grocery shop in Frankton",
+              "query": "supermarket Frankton Queenstown",
+              "lat": -45.0193,
+              "lon": 168.74344
+            }
+          ]
+        },
+        {
+          "time": "11:15",
+          "drive": true,
+          "text": "Along Lake Wakatipu to Bob's Cove, ≈ 40 min.",
+          "places": [
+            {
+              "name": "Bob's Cove",
+              "query": "Bob's Cove Track & Nature Walk, Queenstown",
+              "lat": -45.0716,
+              "lon": 168.5146
+            }
+          ]
+        },
+        {
+          "time": "11:55",
+          "drive": false,
+          "text": "Bob's Cove: a 30–60 min walk, then a picnic lunch by the lake.",
+          "places": []
+        },
+        {
+          "time": "13:25",
+          "drive": true,
+          "text": "On to Glenorchy, ≈ 35 min, plus a stop at the Bennetts Bluff lookout.",
+          "places": [
+            {
+              "name": "Bennetts Bluff lookout",
+              "query": "Bennett's Bluff Lookout, Glenorchy-Queenstown Road",
+              "lat": -45.0288,
+              "lon": 168.4386
+            }
+          ]
+        },
+        {
+          "time": "14:10",
+          "drive": false,
+          "text": "Glenorchy wharf and red shed.",
+          "places": [
+            {
+              "name": "Glenorchy wharf and red shed",
+              "query": "Glenorchy Wharf & Viewpoint",
+              "lat": -44.8515,
+              "lon": 168.3815
+            }
+          ]
+        },
+        {
+          "time": "14:35",
+          "drive": false,
+          "text": "Glenorchy lagoon walk, about 1 hr, almost flat, with mountain views.",
+          "places": [
+            {
+              "name": "Glenorchy lagoon walk",
+              "query": "Glenorchy Lagoon Scenic Walkway",
+              "lat": -44.84868,
+              "lon": 168.38239
+            }
+          ]
+        },
+        {
+          "time": "15:35",
+          "drive": false,
+          "text": "Coffee in Glenorchy.",
+          "places": []
+        },
+        {
+          "time": "16:00",
+          "drive": true,
+          "text": "To Arrowtown, ≈ 1 h 20.",
+          "places": [
+            {
+              "name": "Arrowtown",
+              "query": "Hampshire Holiday Parks Arrowtown",
+              "lat": -44.93981,
+              "lon": 168.82819
+            }
+          ]
+        },
+        {
+          "time": "17:20",
+          "drive": false,
+          "text": "Arrowtown holiday park, about 3 h 45 of daylight left. Walk 600 m into town for Buckingham Street, the Chinese Settlement and dinner.",
+          "places": [
+            {
+              "name": "Arrowtown holiday park",
+              "query": "Hampshire Holiday Parks Arrowtown",
+              "lat": -44.93981,
+              "lon": 168.82819
+            },
+            {
+              "name": "Buckingham Street",
+              "query": "Buckingham Street, Arrowtown",
+              "lat": -44.93928,
+              "lon": 168.83547
+            },
+            {
+              "name": "Chinese Settlement",
+              "query": "Arrowtown Chinese Settlement",
+              "lat": -44.93819,
+              "lon": 168.82569
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nov20",
+      "date": "2026-11-20",
+      "title": "Kawarau Bridge → Te Anau",
+      "tonight": {
+        "name": "Te Anau",
+        "query": "Tasman Holiday Parks Te Anau",
+        "lat": -45.41438,
+        "lon": 167.70964
+      },
+      "steps": [
+        {
+          "time": "08:00",
+          "drive": false,
+          "text": "Wake, slow breakfast.",
+          "places": []
+        },
+        {
+          "time": "09:15",
+          "drive": true,
+          "text": "To Kawarau Bridge, ≈ 15 min.",
+          "places": [
+            {
+              "name": "Kawarau Bridge",
+              "query": "Kawarau Gorge Suspension Bridge",
+              "lat": -45.00875,
+              "lon": 168.89965
+            }
+          ]
+        },
+        {
+          "time": "09:30",
+          "drive": false,
+          "text": "Watch the bungy jumpers from the bridge, about 30 min.",
+          "places": []
+        },
+        {
+          "time": "10:00",
+          "drive": true,
+          "text": "To Te Anau via Kingston, ≈ 2 h 40 of driving plus a lunch stop. Picnic at the Devil's Staircase lookout or lunch in Kingston.",
+          "places": [
+            {
+              "name": "Devil's Staircase lookout",
+              "query": "Devil's Staircase Lookout Point, Kingston Road",
+              "lat": -45.236,
+              "lon": 168.757
+            },
+            {
+              "name": "Kingston",
+              "query": "Kingston, New Zealand",
+              "lat": -45.33437,
+              "lon": 168.71751
+            },
+            {
+              "name": "Te Anau",
+              "query": "Tasman Holiday Parks Te Anau",
+              "lat": -45.41438,
+              "lon": 167.70964
+            }
+          ]
+        },
+        {
+          "time": "13:30",
+          "drive": false,
+          "text": "Te Anau lakefront and the free Bird Sanctuary, with takahē.",
+          "places": [
+            {
+              "name": "Te Anau lakefront",
+              "query": "Te Anau lakefront",
+              "lat": -45.42351,
+              "lon": 167.71935
+            },
+            {
+              "name": "Bird Sanctuary",
+              "query": "Punanga Manu o Te Anau Te Anau Bird Sanctuary",
+              "lat": -45.43265,
+              "lon": 167.71334
+            }
+          ]
+        },
+        {
+          "time": "16:00",
+          "drive": false,
+          "text": "Fill the tank (last reasonably priced fuel before Milford) and buy groceries.",
+          "places": [
+            {
+              "name": "Fill the tank",
+              "query": "petrol station Te Anau",
+              "lat": -45.41656,
+              "lon": 167.71915
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nov21",
+      "date": "2026-11-21",
+      "title": "Milford Road · Milford Sound · Key Summit",
+      "tonight": {
+        "name": "Te Anau",
+        "query": "Tasman Holiday Parks Te Anau",
+        "lat": -45.41438,
+        "lon": 167.70964
+      },
+      "steps": [
+        {
+          "time": "06:00",
+          "drive": false,
+          "text": "Wake.",
+          "places": []
+        },
+        {
+          "time": "07:00",
+          "drive": true,
+          "text": "Leave Te Anau with a full tank.",
+          "places": []
+        },
+        {
+          "time": "07:50",
+          "drive": false,
+          "text": "Eglinton Valley flats, 10 min.",
+          "places": [
+            {
+              "name": "Eglinton Valley",
+              "query": "Eglinton Valley, Southland",
+              "lat": -45.06209,
+              "lon": 167.99369
+            }
+          ]
+        },
+        {
+          "time": "08:05",
+          "drive": false,
+          "text": "Mirror Lakes in the calm morning air, 15 min.",
+          "places": [
+            {
+              "name": "Mirror Lakes",
+              "query": "Mirror Lakes, Te Anau Milford Highway",
+              "lat": -45.02841,
+              "lon": 168.01096
+            }
+          ]
+        },
+        {
+          "time": "08:20",
+          "drive": true,
+          "text": "Past The Divide to the Homer Tunnel. The lights can hold you up to 15 min.",
+          "places": [
+            {
+              "name": "Homer Tunnel",
+              "query": "Homer Tunnel, Southland",
+              "lat": -44.76419,
+              "lon": 167.98103
+            }
+          ]
+        },
+        {
+          "time": "09:45",
+          "drive": false,
+          "text": "Milford foreshore walk and viewpoints before the coach crowds, about 1 hr. Bring repellent; the sandflies are fierce.",
+          "places": [
+            {
+              "name": "Milford foreshore walk",
+              "query": "Milford Sound Foreshore Walk",
+              "lat": -44.67165,
+              "lon": 167.92448
+            }
+          ]
+        },
+        {
+          "time": "10:45",
+          "drive": true,
+          "text": "Head back. Stop at Monkey Creek and the tunnel area for kea (don't feed them; they chew rubber seals), then The Chasm.",
+          "places": [
+            {
+              "name": "Monkey Creek",
+              "query": "Monkey Creek, Milford Sound Highway",
+              "lat": -44.80219,
+              "lon": 168.00775
+            },
+            {
+              "name": "The Chasm",
+              "query": "The Chasm Walk, Fiordland",
+              "lat": -44.6737,
+              "lon": 167.9527
+            }
+          ]
+        },
+        {
+          "time": "12:10",
+          "drive": false,
+          "text": "Picnic lunch at The Divide.",
+          "places": [
+            {
+              "name": "The Divide",
+              "query": "The Divide Shelter, Milford Road",
+              "lat": -44.82487,
+              "lon": 168.11757
+            }
+          ]
+        },
+        {
+          "time": "12:40",
+          "drive": false,
+          "text": "Key Summit from The Divide.",
+          "places": [
+            {
+              "name": "Key Summit",
+              "query": "Key Summit Trail",
+              "lat": -44.8151,
+              "lon": 168.1274
+            }
+          ]
+        },
+        {
+          "time": "15:55",
+          "drive": true,
+          "text": "Back to Te Anau, ≈ 1 h 15.",
+          "places": []
+        },
+        {
+          "time": "17:10",
+          "drive": false,
+          "text": "Home with about 4 hr of daylight to spare.",
+          "places": []
+        }
+      ]
+    },
+    {
+      "id": "nov22",
+      "date": "2026-11-22",
+      "title": "Te Anau buffer day",
+      "tonight": {
+        "name": "Te Anau",
+        "query": "Tasman Holiday Parks Te Anau",
+        "lat": -45.41438,
+        "lon": 167.70964
+      },
+      "steps": [
+        {
+          "time": "08:30",
+          "drive": false,
+          "text": "Slow start.",
+          "places": []
+        },
+        {
+          "time": "09:30",
+          "drive": false,
+          "text": "Chores: dump station, water, laundry, groceries.",
+          "places": [
+            {
+              "name": "dump station",
+              "query": "dump station Te Anau",
+              "lat": -45.41656,
+              "lon": 167.71915
+            }
+          ]
+        },
+        {
+          "time": "11:00",
+          "drive": false,
+          "text": "Kepler Track along the lake to Brod Bay. A water taxi can do one direction.",
+          "places": [
+            {
+              "name": "Kepler Track",
+              "query": "Te Anau Lake Control Kepler Track",
+              "lat": -45.42344,
+              "lon": 167.68619
+            },
+            {
+              "name": "Brod Bay",
+              "query": "Brod Bay, Lake Te Anau",
+              "lat": -45.4008,
+              "lon": 167.67314
+            }
+          ]
+        },
+        {
+          "time": "14:00",
+          "drive": false,
+          "text": "Waiau River at the control gates, your Anduin stop.",
+          "places": [
+            {
+              "name": "Waiau River at the control gates",
+              "query": "Te Anau Lake Control (TLC)",
+              "lat": -45.4408,
+              "lon": 167.6855
+            }
+          ]
+        },
+        {
+          "time": "15:00",
+          "drive": false,
+          "text": "Free: cafés, lakefront.",
+          "places": []
+        },
+        {
+          "time": "19:00",
+          "drive": false,
+          "text": "Free: dinner in Te Anau, then pack an overnight bag for the cruise.",
+          "places": []
+        }
+      ]
+    },
+    {
+      "id": "nov23",
+      "date": "2026-11-23",
+      "title": "Te Anau → Manapouri → Doubtful Sound",
+      "tonight": {
+        "name": "Doubtful Sound",
+        "query": "Doubtful Sound, New Zealand",
+        "lat": -45.37388,
+        "lon": 167.08652
+      },
+      "steps": [
+        {
+          "time": "07:30",
+          "drive": false,
+          "text": "Wake, breakfast.",
+          "places": []
+        },
+        {
+          "time": "09:00",
+          "drive": false,
+          "text": "Prep the camper and pack an overnight bag. Buy lunch to take: it isn't included on the first day.",
+          "places": []
+        },
+        {
+          "time": "10:45",
+          "drive": true,
+          "text": "To Manapouri, ≈ 20 min. Park on View Street (overnight parking), a 2-min walk from the visitor centre.",
+          "places": [
+            {
+              "name": "View Street",
+              "query": "View Street, Manapouri",
+              "lat": -45.56804,
+              "lon": 167.61245
+            }
+          ]
+        },
+        {
+          "time": "11:30",
+          "drive": false,
+          "text": "Check in at the RealNZ Visitor Centre, 64 Waiau St.",
+          "places": [
+            {
+              "name": "RealNZ Visitor Centre, 64 Waiau St",
+              "query": "RealNZ Doubtful Sound Cruises, 64 Waiau Street, Manapouri",
+              "lat": -45.56913,
+              "lon": 167.61083
+            }
+          ]
+        },
+        {
+          "time": "12:00",
+          "drive": false,
+          "text": "Depart: lake crossing, coach over Wilmot Pass, then the sound.",
+          "places": [
+            {
+              "name": "Wilmot Pass",
+              "query": "Wilmot Pass",
+              "lat": -45.50918,
+              "lon": 167.19307
+            },
+            {
+              "name": "Doubtful Sound",
+              "query": "Doubtful Sound",
+              "lat": -45.37388,
+              "lon": 167.08652
+            }
+          ]
+        },
+        {
+          "time": "14:30",
+          "drive": false,
+          "text": "Kayaking or a tender excursion.",
+          "places": [
+            {
+              "name": "Doubtful Sound",
+              "query": "Doubtful Sound",
+              "lat": -45.37388,
+              "lon": 167.08652
+            }
+          ]
+        },
+        {
+          "time": "20:30",
+          "drive": false,
+          "text": "Dinner on board, overnight on the sound.",
+          "places": [
+            {
+              "name": "Doubtful Sound",
+              "query": "Doubtful Sound",
+              "lat": -45.37388,
+              "lon": 167.08652
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nov24",
+      "date": "2026-11-24",
+      "title": "Doubtful Sound → Crown Range → Wānaka",
+      "tonight": {
+        "name": "Wānaka",
+        "query": "Hampshire Holiday Parks Glendhu Bay",
+        "lat": -44.6709,
+        "lon": 169.00996
+      },
+      "steps": [
+        {
+          "time": "12:00",
+          "drive": false,
+          "text": "Back at Manapouri. Collect the camper, quick lunch.",
+          "places": [
+            {
+              "name": "Manapouri",
+              "query": "Manapouri",
+              "lat": -45.56515,
+              "lon": 167.6134
+            }
+          ]
+        },
+        {
+          "time": "12:45",
+          "drive": true,
+          "text": "To Frankton via Kingston, ≈ 2 h 20.",
+          "places": []
+        },
+        {
+          "time": "15:05",
+          "drive": false,
+          "text": "Frankton: fuel and toilets.",
+          "places": [
+            {
+              "name": "fuel",
+              "query": "petrol station Frankton Queenstown",
+              "lat": -45.03087,
+              "lon": 168.70918
+            }
+          ]
+        },
+        {
+          "time": "15:20",
+          "drive": true,
+          "text": "Over the Crown Range: steep and winding, but sealed.",
+          "places": []
+        },
+        {
+          "time": "15:45",
+          "drive": false,
+          "text": "Crown Range summit lookout.",
+          "places": [
+            {
+              "name": "Crown Range summit lookout",
+              "query": "Crown Range Summit",
+              "lat": -44.99254,
+              "lon": 168.93857
+            }
+          ]
+        },
+        {
+          "time": "16:05",
+          "drive": false,
+          "text": "Cardrona Hotel: coffee and a photo, 30 min.",
+          "places": [
+            {
+              "name": "Cardrona Hotel",
+              "query": "Cardrona Hotel, Cardrona Valley Road",
+              "lat": -44.88152,
+              "lon": 169.00338
+            }
+          ]
+        },
+        {
+          "time": "16:35",
+          "drive": true,
+          "text": "To Glendhu Bay, ≈ 40 min.",
+          "places": [
+            {
+              "name": "Glendhu Bay",
+              "query": "Hampshire Holiday Parks Glendhu Bay",
+              "lat": -44.6709,
+              "lon": 169.00996
+            }
+          ]
+        },
+        {
+          "time": "17:15",
+          "drive": false,
+          "text": "Arrive at the Glendhu Bay campsite, on the lake west of Wānaka.",
+          "places": [
+            {
+              "name": "Glendhu Bay campsite",
+              "query": "Hampshire Holiday Parks Glendhu Bay",
+              "lat": -44.6709,
+              "lon": 169.00996
+            }
+          ]
+        },
+        {
+          "time": "21:13",
+          "drive": false,
+          "text": "Sunset at That Wānaka Tree, then dinner in town.",
+          "places": [
+            {
+              "name": "That Wānaka Tree",
+              "query": "Wānaka Tree, Roys Bay",
+              "lat": -44.69835,
+              "lon": 169.11756
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nov25",
+      "date": "2026-11-25",
+      "title": "Wānaka · Roys Peak + Blue Pools",
+      "tonight": {
+        "name": "Wānaka",
+        "query": "Hampshire Holiday Parks Glendhu Bay",
+        "lat": -44.6709,
+        "lon": 169.00996
+      },
+      "steps": [
+        {
+          "time": "05:15",
+          "drive": false,
+          "text": "Wake.",
+          "places": []
+        },
+        {
+          "time": "05:50",
+          "drive": true,
+          "text": "From Glendhu Bay to the Roys Peak car park, ≈ 5 min, sealed.",
+          "places": [
+            {
+              "name": "Roys Peak car park",
+              "query": "Roys Peak Track Parking",
+              "lat": -44.6728,
+              "lon": 169.07167
+            }
+          ]
+        },
+        {
+          "time": "06:00",
+          "drive": false,
+          "text": "Start up: steep zigzags over open farmland. Starting early gets you a parking space, beats the queue at the photo spot and avoids the midday heat.",
+          "places": [
+            {
+              "name": "Roys Peak Track",
+              "query": "Roys Peak Track",
+              "lat": -44.68618,
+              "lon": 169.0613
+            }
+          ]
+        },
+        {
+          "time": "08:45",
+          "drive": false,
+          "text": "The famous lookout over Lake Wānaka to Mt Aspiring. The summit (1,578 m) is optional, ≈ 30 min more each way.",
+          "places": [
+            {
+              "name": "Roys Peak",
+              "query": "Roys Peak",
+              "lat": -44.694,
+              "lon": 169.04873
+            }
+          ]
+        },
+        {
+          "time": "11:30",
+          "drive": false,
+          "text": "Back at the camper. Lunch in Wānaka town, ≈ 10 min away.",
+          "places": [
+            {
+              "name": "Wānaka town",
+              "query": "Wānaka, New Zealand",
+              "lat": -44.69417,
+              "lon": 169.13646
+            }
+          ]
+        },
+        {
+          "time": "12:45",
+          "drive": true,
+          "text": "North past Lake Hāwea to Blue Pools, ≈ 1 h 15.",
+          "places": [
+            {
+              "name": "Blue Pools",
+              "query": "Blue Pools Track, Makarora",
+              "lat": -44.16153,
+              "lon": 169.2718
+            }
+          ]
+        },
+        {
+          "time": "14:00",
+          "drive": false,
+          "text": "Blue Pools walk with swing bridges, ≈ 1 hr return.",
+          "places": []
+        },
+        {
+          "time": "15:00",
+          "drive": true,
+          "text": "Back to Glendhu Bay, ≈ 1 h 30.",
+          "places": [
+            {
+              "name": "Glendhu Bay",
+              "query": "Hampshire Holiday Parks Glendhu Bay",
+              "lat": -44.6709,
+              "lon": 169.00996
+            }
+          ]
+        },
+        {
+          "time": "16:30",
+          "drive": false,
+          "text": "Free evening: lakefront, a brewery, sunset.",
+          "places": []
+        }
+      ]
+    },
+    {
+      "id": "nov26",
+      "date": "2026-11-26",
+      "title": "Wānaka → Lindis Pass → Pukaki → Mt Cook",
+      "tonight": {
+        "name": "Aoraki / Mt Cook",
+        "query": "White Horse Hill Campground, Aoraki Mount Cook",
+        "lat": -43.71823,
+        "lon": 170.09289
+      },
+      "steps": [
+        {
+          "time": "07:30",
+          "drive": false,
+          "text": "Wake.",
+          "places": []
+        },
+        {
+          "time": "08:30",
+          "drive": true,
+          "text": "Leave Glendhu Bay; fill up in Wānaka on the way.",
+          "places": [
+            {
+              "name": "fill up in Wānaka",
+              "query": "petrol station Wanaka",
+              "lat": -44.70397,
+              "lon": 169.14933
+            }
+          ]
+        },
+        {
+          "time": "09:30",
+          "drive": false,
+          "text": "Lindis Pass lookout.",
+          "places": [
+            {
+              "name": "Lindis Pass lookout",
+              "query": "Lindis Pass Summit Scenic Lookout",
+              "lat": -44.5883,
+              "lon": 169.6431
+            }
+          ]
+        },
+        {
+          "time": "10:15",
+          "drive": false,
+          "text": "Ahuriri River viewpoint where SH8 crosses the river, 10 min.",
+          "places": [
+            {
+              "name": "Ahuriri River viewpoint",
+              "query": "Ahuriri River bridge State Highway 8 Omarama",
+              "lat": -44.48788,
+              "lon": 169.9656
+            }
+          ]
+        },
+        {
+          "time": "10:30",
+          "drive": false,
+          "text": "Omarama: coffee and a stretch, or the Omarama Hot Tubs if you've booked them (≈ 1 hr).",
+          "places": [
+            {
+              "name": "Omarama",
+              "query": "Omarama, New Zealand",
+              "lat": -44.48788,
+              "lon": 169.9656
+            },
+            {
+              "name": "Omarama Hot Tubs",
+              "query": "Omarama Hot Tubs",
+              "lat": -44.48473,
+              "lon": 169.97018
+            }
+          ]
+        },
+        {
+          "time": "12:00",
+          "drive": false,
+          "text": "High Country Salmon for lunch. In Twizel: fuel, groceries, and empty the camper's tanks at the dump station.",
+          "places": [
+            {
+              "name": "High Country Salmon",
+              "query": "High Country Salmon, Twizel",
+              "lat": -44.29107,
+              "lon": 170.0845
+            },
+            {
+              "name": "Twizel",
+              "query": "Twizel, New Zealand",
+              "lat": -44.25748,
+              "lon": 170.09941
+            },
+            {
+              "name": "dump station",
+              "query": "dump station Twizel",
+              "lat": -44.2575,
+              "lon": 170.0994
+            }
+          ]
+        },
+        {
+          "time": "13:00",
+          "drive": false,
+          "text": "Peter's Lookout and the Lake Pukaki lookouts.",
+          "places": [
+            {
+              "name": "Peter's Lookout",
+              "query": "Peter's Lookout, Ben Ohau",
+              "lat": -44.089,
+              "lon": 170.1359
+            }
+          ]
+        },
+        {
+          "time": "13:45",
+          "drive": true,
+          "text": "Mt Cook Road, ≈ 40 min.",
+          "places": []
+        },
+        {
+          "time": "14:25",
+          "drive": false,
+          "text": "Arrive. Set up at White Horse Hill campground, right at the Hooker Valley trailhead.",
+          "places": [
+            {
+              "name": "White Horse Hill campground",
+              "query": "White Horse Hill Campground, Aoraki Mount Cook",
+              "lat": -43.71823,
+              "lon": 170.09289
+            }
+          ]
+        },
+        {
+          "time": "16:00",
+          "drive": false,
+          "text": "Tasman Glacier and Blue Lakes today, to free up tomorrow.",
+          "places": [
+            {
+              "name": "Tasman Glacier and Blue Lakes",
+              "query": "Tasman Glacier View",
+              "lat": -43.6799,
+              "lon": 170.1827
+            }
+          ]
+        },
+        {
+          "time": "23:00",
+          "drive": false,
+          "text": "Stargazing, if clear.",
+          "places": [
+            {
+              "name": "White Horse Hill Campground",
+              "query": "White Horse Hill Campground, Aoraki Mount Cook",
+              "lat": -43.71823,
+              "lon": 170.09289
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nov27",
+      "date": "2026-11-27",
+      "title": "Aoraki / Mt Cook",
+      "tonight": {
+        "name": "Aoraki / Mt Cook",
+        "query": "White Horse Hill Campground, Aoraki Mount Cook",
+        "lat": -43.71823,
+        "lon": 170.09289
+      },
+      "steps": [
+        {
+          "time": "05:00",
+          "drive": false,
+          "text": "Wake.",
+          "places": []
+        },
+        {
+          "time": "05:30",
+          "drive": false,
+          "text": "Hooker Valley at sunrise: Aoraki at first light, almost nobody else.",
+          "places": [
+            {
+              "name": "Hooker Valley",
+              "query": "Hooker Valley Track",
+              "lat": -43.7073,
+              "lon": 170.09987
+            }
+          ]
+        },
+        {
+          "time": "09:00",
+          "drive": false,
+          "text": "Breakfast.",
+          "places": []
+        },
+        {
+          "time": "10:30",
+          "drive": false,
+          "text": "Sealy Tarns.",
+          "places": [
+            {
+              "name": "Sealy Tarns",
+              "query": "Sealy Tarns Track",
+              "lat": -43.7153,
+              "lon": 170.08574
+            }
+          ]
+        },
+        {
+          "time": "14:00",
+          "drive": false,
+          "text": "Rest. Hillary Alpine Centre at the Hermitage.",
+          "places": [
+            {
+              "name": "Hillary Alpine Centre",
+              "query": "Sir Edmund Hillary Alpine Centre",
+              "lat": -43.73278,
+              "lon": 170.09311
+            }
+          ]
+        },
+        {
+          "time": "23:00",
+          "drive": false,
+          "text": "Best stargazing window of the trip, roughly 11 pm to midnight before moonrise.",
+          "places": [
+            {
+              "name": "White Horse Hill Campground",
+              "query": "White Horse Hill Campground, Aoraki Mount Cook",
+              "lat": -43.71823,
+              "lon": 170.09289
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nov28",
+      "date": "2026-11-28",
+      "title": "Mt Cook → Lake Tekapo → Christchurch",
+      "tonight": {
+        "name": "Christchurch",
+        "query": "Christchurch, New Zealand",
+        "lat": -43.53095,
+        "lon": 172.63643
+      },
+      "steps": [
+        {
+          "time": "06:00",
+          "drive": false,
+          "text": "Wake.",
+          "places": []
+        },
+        {
+          "time": "07:00",
+          "drive": true,
+          "text": "To Tekapo, ≈ 1 h 30.",
+          "places": [
+            {
+              "name": "Tekapo",
+              "query": "Lake Tekapo, New Zealand",
+              "lat": -44.00452,
+              "lon": 170.47773
+            }
+          ]
+        },
+        {
+          "time": "08:30",
+          "drive": false,
+          "text": "Church of the Good Shepherd before the coaches (they arrive around 10–11). Lupins along the shore.",
+          "places": [
+            {
+              "name": "Church of the Good Shepherd",
+              "query": "Church of the Good Shepherd, Lake Tekapo",
+              "lat": -44.00335,
+              "lon": 170.48247
+            }
+          ]
+        },
+        {
+          "time": "09:30",
+          "drive": false,
+          "text": "Mt John summit and café, if time allows.",
+          "places": [
+            {
+              "name": "Mt John summit",
+              "query": "University of Canterbury Mt John Observatory",
+              "lat": -43.98541,
+              "lon": 170.46444
+            }
+          ]
+        },
+        {
+          "time": "10:30",
+          "drive": true,
+          "text": "Leave Tekapo for Fairlie, ≈ 35 min.",
+          "places": []
+        },
+        {
+          "time": "11:05",
+          "drive": false,
+          "text": "Lunch at the Fairlie Bakehouse (pies), 30 min.",
+          "places": [
+            {
+              "name": "Fairlie Bakehouse",
+              "query": "Fairlie Bakehouse, 74 Main Street, Fairlie",
+              "lat": -44.09862,
+              "lon": 170.82945
+            }
+          ]
+        },
+        {
+          "time": "11:35",
+          "drive": true,
+          "text": "To Christchurch, ≈ 2 h 55.",
+          "places": []
+        },
+        {
+          "time": "14:15",
+          "drive": false,
+          "text": "Dump station and fuel on the outskirts, about 30 min.",
+          "places": [
+            {
+              "name": "Dump station",
+              "query": "dump station Christchurch",
+              "lat": -43.53992,
+              "lon": 172.60785
+            }
+          ]
+        },
+        {
+          "time": "14:45",
+          "drive": false,
+          "text": "Return the camper at JUCY Christchurch Airport, aiming for 3:00 at the latest.",
+          "places": [
+            {
+              "name": "JUCY Christchurch Airport",
+              "query": "JUCY Campervan Christchurch Airport, 157 Orchard Road",
+              "lat": -43.4893,
+              "lon": 172.54511
+            }
+          ]
+        },
+        {
+          "time": "19:00",
+          "drive": false,
+          "text": "Riverside Market, city centre, dinner. It's a Saturday, so it'll be lively.",
+          "places": [
+            {
+              "name": "Riverside Market",
+              "query": "Riverside Market Christchurch",
+              "lat": -43.53391,
+              "lon": 172.634
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nov29",
+      "date": "2026-11-29",
+      "end_date": "2026-11-30",
+      "title": "Christchurch, then home",
+      "tonight": {
+        "name": "Christchurch",
+        "query": "Christchurch, New Zealand",
+        "lat": -43.53095,
+        "lon": 172.63643
+      },
+      "steps": [
+        {
+          "time": "09:00",
+          "drive": false,
+          "text": "Botanic Gardens.",
+          "places": [
+            {
+              "name": "Botanic Gardens",
+              "query": "Christchurch Botanic Gardens",
+              "lat": -43.53026,
+              "lon": 172.62056
+            }
+          ]
+        },
+        {
+          "time": "10:30",
+          "drive": false,
+          "text": "Punt on the Avon.",
+          "places": [
+            {
+              "name": "Punt on the Avon",
+              "query": "Punting On The Avon Antigua Boat Sheds",
+              "lat": -43.53389,
+              "lon": 172.62795
+            }
+          ]
+        },
+        {
+          "time": "11:30",
+          "drive": false,
+          "text": "City centre walk: Quake City, the Cardboard Cathedral.",
+          "places": [
+            {
+              "name": "Quake City",
+              "query": "Quake City Christchurch",
+              "lat": -43.52871,
+              "lon": 172.63339
+            },
+            {
+              "name": "Cardboard Cathedral",
+              "query": "Cardboard Cathedral Christchurch",
+              "lat": -43.5323,
+              "lon": 172.64306
+            }
+          ]
+        },
+        {
+          "time": "14:00",
+          "drive": false,
+          "text": "Gondola, about 20 min away by Uber.",
+          "places": [
+            {
+              "name": "Gondola",
+              "query": "Christchurch Gondola",
+              "lat": -43.58715,
+              "lon": 172.71202
+            }
+          ]
+        },
+        {
+          "time": "16:00",
+          "drive": false,
+          "text": "Lyttelton for the harbour and an early dinner.",
+          "places": [
+            {
+              "name": "Lyttelton",
+              "query": "Lyttelton, New Zealand",
+              "lat": -43.60247,
+              "lon": 172.72057
+            }
+          ]
+        },
+        {
+          "time": null,
+          "label": "Nov 30",
+          "drive": false,
+          "text": "Fly home.",
+          "places": [
+            {
+              "name": "Fly home",
+              "query": "Christchurch Airport",
+              "lat": -43.48524,
+              "lon": 172.53548
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

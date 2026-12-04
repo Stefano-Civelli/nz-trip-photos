@@ -1,0 +1,10 @@
+# What each camera's clock was set to. The build prints every camera it sees and
+# suggests a setting when the photos look shifted (e.g. a clock left on Italian time).
+#
+#   clock:           an IANA timezone (Europe/Rome, Pacific/Auckland) or a fixed offset ("+01:00")
+#   adjust_minutes:  optional; fixes a clock that was simply fast or slow (e.g. -7)
+#
+# Phones record their own timezone and need no entry. Unlisted cameras are assumed to be on NZ time.
+# Names must match the build output exactly.
+cameras:
+  # "SONY ILCE-6400": {clock: Europe/Rome}

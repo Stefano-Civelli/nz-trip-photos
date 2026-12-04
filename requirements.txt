@@ -1,0 +1,5 @@
+Pillow>=11
+pillow-heif>=0.18
+PyYAML>=6
+google-auth>=2.30
+requests>=2.32

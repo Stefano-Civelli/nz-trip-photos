@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>South Island Photos</title>
+  <meta name="description" content="Photos from our South Island camper trip, day by day and on the map.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231D4434'/><path d='M4 25l8-13 5 7 4-5 7 11z' fill='%23F2C94C'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="mast">
+    <div class="mast-in">
+      <p class="kicker">Camper trip · Aotearoa New Zealand</p>
+      <h1>South Island</h1>
+      <p class="sub" id="stats">Loading photos…</p>
+    </div>
+  </header>
+
+  <nav class="daynav" id="daynav" aria-label="Days">
+    <div class="daynav-in">
+      <div class="days" id="days"></div>
+      <div class="people" id="people" role="group" aria-label="Whose photos"></div>
+    </div>
+  </nav>
+
+  <div class="layout">
+    <main class="feed" id="feed"></main>
+    <aside class="mapcol" id="mapcol" aria-label="Map">
+      <div id="map"></div>
+      <div class="legend">
+        <span><i class="dot exact"></i>GPS</span>
+        <span><i class="dot approx"></i>Estimated from time + plan</span>
+      </div>
+      <button class="mapclose" id="mapclose" type="button" aria-label="Close map">Close</button>
+    </aside>
+  </div>
+  <button class="mapfab" id="mapfab" type="button">Map</button>
+
+  <footer class="foot">
+    Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.
+    Originals are full-size downloads from Google Drive.
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

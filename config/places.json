@@ -1,0 +1,470 @@
+{
+  "Queenstown Gardens, Queenstown": {
+    "lat": -45.03633,
+    "lon": 168.66171,
+    "matched": "Queenstown Gardens, Queenstown",
+    "osm_name": "Queenstown Gardens, Boydtown, Queenstown, Queenstown-Lakes District, Otago, New Zealand / Aotearoa"
+  },
+  "Queenstown Airport": {
+    "lat": -45.0193,
+    "lon": 168.74344,
+    "matched": "Queenstown Airport",
+    "osm_name": "Queenstown Airport, Murchison Road, Five Mile Centre, Frankton, Queenstown-Lakes District, Otago, 9349, New Zealand / Ao"
+  },
+  "Fergburger, Shotover Street, Queenstown": {
+    "lat": -45.03174,
+    "lon": 168.65946,
+    "matched": "Fergburger, Shotover Street, Queenstown",
+    "osm_name": "Fergburger, 42, Shotover Street, Boydtown, Queenstown, Queenstown-Lakes District, Otago, 9200, New Zealand / Aotearoa"
+  },
+  "Skyline Queenstown": {
+    "lat": -45.03061,
+    "lon": 168.64039,
+    "matched": "Skyline Queenstown",
+    "osm_name": "Skyline Road, Fernhill, Boydtown, Queenstown, Queenstown-Lakes District, Otago, 9200, New Zealand / Aotearoa"
+  },
+  "JUCY Car Rental and Campervan Hire Queenstown Airport, 52 Grant Road": {
+    "lat": -45.0128,
+    "lon": 168.7432,
+    "matched": "Grant Road, Frankton",
+    "osm_name": "corrected by hand"
+  },
+  "supermarket Frankton Queenstown": {
+    "lat": -45.0193,
+    "lon": 168.74344,
+    "matched": "Frankton Queenstown",
+    "osm_name": "Queenstown Airport, Murchison Road, Five Mile Centre, Frankton, Queenstown-Lakes District, Otago, 9349, New Zealand / Ao"
+  },
+  "Bob's Cove Track & Nature Walk, Queenstown": {
+    "lat": -45.0716,
+    "lon": 168.5146,
+    "matched": "manual",
+    "osm_name": "corrected by hand"
+  },
+  "Bennett's Bluff Lookout, Glenorchy-Queenstown Road": {
+    "lat": -45.0288,
+    "lon": 168.4386,
+    "matched": "Bennetts Bluff",
+    "osm_name": "corrected by hand"
+  },
+  "Glenorchy Wharf & Viewpoint": {
+    "lat": -44.8515,
+    "lon": 168.3815,
+    "matched": "Glenorchy Wharf",
+    "osm_name": "corrected by hand"
+  },
+  "Glenorchy Lagoon Scenic Walkway": {
+    "lat": -44.84868,
+    "lon": 168.38239,
+    "matched": "Glenorchy Lagoon Scenic Walkway",
+    "osm_name": "Glenorchy Lagoon Scenic Walkway, Glenorchy, Queenstown-Lakes District, Otago, 9372, New Zealand / Aotearoa"
+  },
+  "Hampshire Holiday Parks Arrowtown": {
+    "lat": -44.93981,
+    "lon": 168.82819,
+    "matched": "Parks Arrowtown",
+    "osm_name": "Arrowtown War Memorial Park, Arrowtown, Queenstown-Lakes District, Otago, New Zealand / Aotearoa"
+  },
+  "Buckingham Street, Arrowtown": {
+    "lat": -44.93928,
+    "lon": 168.83547,
+    "matched": "Buckingham Street, Arrowtown",
+    "osm_name": "Buckingham Street, Arrowtown, Queenstown-Lakes District, Otago, 9302, New Zealand / Aotearoa"
+  },
+  "Arrowtown Chinese Settlement": {
+    "lat": -44.93819,
+    "lon": 168.82569,
+    "matched": "Arrowtown Chinese Settlement",
+    "osm_name": "Arrowtown Chinese Settlement, Arrowtown, Queenstown-Lakes District, Otago, New Zealand / Aotearoa"
+  },
+  "Kawarau Gorge Suspension Bridge": {
+    "lat": -45.00875,
+    "lon": 168.89965,
+    "matched": "Kawarau Gorge Suspension Bridge",
+    "osm_name": "Kawarau Gorge Suspension Bridge, Kawarau Bridge, Queenstown-Lakes District, Otago, New Zealand / Aotearoa"
+  },
+  "Tasman Holiday Parks Te Anau": {
+    "lat": -45.41438,
+    "lon": 167.70964,
+    "matched": "Tasman Holiday Parks Te Anau",
+    "osm_name": "Tasman Holiday Parks - Te Anau, 128, Te Anau Terrace, Te Anau, Fiordland Community, Southland District, Southland, 9600,"
+  },
+  "Devil's Staircase Lookout Point, Kingston Road": {
+    "lat": -45.236,
+    "lon": 168.757,
+    "matched": "manual",
+    "osm_name": "corrected by hand"
+  },
+  "Kingston, New Zealand": {
+    "lat": -45.33437,
+    "lon": 168.71751,
+    "matched": "Kingston, New Zealand",
+    "osm_name": "Kingston, Queenstown-Lakes District, Otago, New Zealand / Aotearoa"
+  },
+  "Te Anau lakefront": {
+    "lat": -45.42351,
+    "lon": 167.71935,
+    "matched": "Te Anau lakefront",
+    "osm_name": "Lakefront Drive, Te Anau, Fiordland Community, Southland District, Southland, 9460, New Zealand / Aotearoa"
+  },
+  "Punanga Manu o Te Anau Te Anau Bird Sanctuary": {
+    "lat": -45.43265,
+    "lon": 167.71334,
+    "matched": "Te Anau Te Anau Bird Sanctuary",
+    "osm_name": "Te Anau Bird Sanctuary / Punanga Manu o Te Anau, Lake 2 Lake Trail, Te Anau, Fiordland Community, Southland District, So"
+  },
+  "petrol station Te Anau": {
+    "lat": -45.41656,
+    "lon": 167.71915,
+    "matched": "station Te Anau",
+    "osm_name": "Te Anau Fire Station, 30, Luxmore Drive, Te Anau, Fiordland Community, Southland District, Southland, 9600, New Zealand "
+  },
+  "Eglinton Valley, Southland": {
+    "lat": -45.06209,
+    "lon": 167.99369,
+    "matched": "Eglinton Valley, Southland",
+    "osm_name": "Eglinton Valley, Mackay Creek Walk (DoC), Fiordland Community, Southland District, Southland, New Zealand / Aotearoa"
+  },
+  "Mirror Lakes, Te Anau Milford Highway": {
+    "lat": -45.02841,
+    "lon": 168.01096,
+    "matched": "Mirror Lakes",
+    "osm_name": "Mirror Lakes, Fiordland Community, Southland District, Southland, New Zealand / Aotearoa"
+  },
+  "Homer Tunnel, Southland": {
+    "lat": -44.76419,
+    "lon": 167.98103,
+    "matched": "Homer Tunnel, Southland",
+    "osm_name": "Homer Tunnel, Fiordland Community, Southland District, Southland, New Zealand / Aotearoa"
+  },
+  "Milford Sound Foreshore Walk": {
+    "lat": -44.67165,
+    "lon": 167.92448,
+    "matched": "Milford Sound Foreshore Walk",
+    "osm_name": "Milford Foreshore Walk, Milford Sound, Fiordland Community, Southland District, Southland, New Zealand / Aotearoa"
+  },
+  "Monkey Creek, Milford Sound Highway": {
+    "lat": -44.80219,
+    "lon": 168.00775,
+    "matched": "Monkey Creek",
+    "osm_name": "Monkey Creek, Fiordland Community, Southland District, Southland, New Zealand / Aotearoa"
+  },
+  "The Chasm Walk, Fiordland": {
+    "lat": -44.6737,
+    "lon": 167.9527,
+    "matched": "manual",
+    "osm_name": "corrected by hand"
+  },
+  "The Divide Shelter, Milford Road": {
+    "lat": -44.82487,
+    "lon": 168.11757,
+    "matched": "The Divide Shelter",
+    "osm_name": "The Divide Shelter, Routeburn Track, Fiordland Community, Southland District, Southland, New Zealand / Aotearoa"
+  },
+  "Key Summit Trail": {
+    "lat": -44.8151,
+    "lon": 168.1274,
+    "matched": "Key Summit",
+    "osm_name": "corrected by hand"
+  },
+  "dump station Te Anau": {
+    "lat": -45.41656,
+    "lon": 167.71915,
+    "matched": "station Te Anau",
+    "osm_name": "Te Anau Fire Station, 30, Luxmore Drive, Te Anau, Fiordland Community, Southland District, Southland, 9600, New Zealand "
+  },
+  "Te Anau Lake Control Kepler Track": {
+    "lat": -45.42344,
+    "lon": 167.68619,
+    "matched": "Kepler Track",
+    "osm_name": "Kepler Track, Te Anau, Fiordland Community, Southland District, Southland, 9600, New Zealand / Aotearoa"
+  },
+  "Brod Bay, Lake Te Anau": {
+    "lat": -45.4008,
+    "lon": 167.67314,
+    "matched": "Brod Bay",
+    "osm_name": "Brod Bay, Te Anau, Fiordland Community, Southland District, Southland, 9600, New Zealand / Aotearoa"
+  },
+  "Te Anau Lake Control (TLC)": {
+    "lat": -45.4408,
+    "lon": 167.6855,
+    "matched": "Waiau River, Te Anau",
+    "osm_name": "corrected by hand"
+  },
+  "View Street, Manapouri": {
+    "lat": -45.56804,
+    "lon": 167.61245,
+    "matched": "View Street, Manapouri",
+    "osm_name": "View Street, Manapouri, Fiordland Community, Southland District, Southland, 7969, New Zealand / Aotearoa"
+  },
+  "RealNZ Doubtful Sound Cruises, 64 Waiau Street, Manapouri": {
+    "lat": -45.56913,
+    "lon": 167.61083,
+    "matched": "64 Waiau Street, Manapouri",
+    "osm_name": "Real Journeys, 64, Waiau Street, Manapouri, Fiordland Community, Southland District, Southland, 7969, New Zealand / Aote"
+  },
+  "petrol station Frankton Queenstown": {
+    "lat": -45.03087,
+    "lon": 168.70918,
+    "matched": "station Frankton Queenstown",
+    "osm_name": "Pumping Station Road, Kawarau Falls, Frankton, Queenstown, Queenstown-Lakes District, Otago, 9300, New Zealand / Aotearo"
+  },
+  "Crown Range Summit": {
+    "lat": -44.99254,
+    "lon": 168.93857,
+    "matched": "Crown Range Summit",
+    "osm_name": "Crown Range Summit, Crown Range Road, Queenstown-Lakes District, Otago, New Zealand / Aotearoa"
+  },
+  "Cardrona Hotel, Cardrona Valley Road": {
+    "lat": -44.88152,
+    "lon": 169.00338,
+    "matched": "Cardrona Hotel, Cardrona Valley Road",
+    "osm_name": "Cardrona Hotel, Cardrona Valley Road, Cardrona, Queenstown-Lakes District, Otago, New Zealand / Aotearoa"
+  },
+  "Hampshire Holiday Parks Glendhu Bay": {
+    "lat": -44.6709,
+    "lon": 169.00996,
+    "matched": "Parks Glendhu Bay",
+    "osm_name": "Glendhu Bay Recreation Reserve, Glendhu Bay, Queenstown-Lakes District, Otago, New Zealand / Aotearoa"
+  },
+  "Wānaka Tree, Roys Bay": {
+    "lat": -44.69835,
+    "lon": 169.11756,
+    "matched": "Wānaka Tree",
+    "osm_name": "That Wānaka Tree, Waterfall Creek Track, Wānaka, Queenstown-Lakes District, Otago, 9305, New Zealand / Aotearoa"
+  },
+  "Roys Peak Track Parking": {
+    "lat": -44.6728,
+    "lon": 169.07167,
+    "matched": "Roys Peak Track Parking",
+    "osm_name": "Roys Peak Track, Queenstown-Lakes District, Otago, New Zealand / Aotearoa"
+  },
+  "Wānaka, New Zealand": {
+    "lat": -44.69417,
+    "lon": 169.13646,
+    "matched": "Wānaka, New Zealand",
+    "osm_name": "Wānaka, Queenstown-Lakes District, Otago, 9305, New Zealand / Aotearoa"
+  },
+  "Blue Pools Track, Makarora": {
+    "lat": -44.16153,
+    "lon": 169.2718,
+    "matched": "Blue Pools Track, Makarora",
+    "osm_name": "Makarora River Suspension Bridge, Blue Pools Track, Queenstown-Lakes District, Otago, New Zealand / Aotearoa"
+  },
+  "petrol station Wanaka": {
+    "lat": -44.70397,
+    "lon": 169.14933,
+    "matched": "petrol station Wanaka",
+    "osm_name": "McKeown Wanaka CardFuel 24/7, 73, Ballantyne Road, Wānaka, Queenstown-Lakes District, Otago, 9035, New Zealand / Aotearo"
+  },
+  "Lindis Pass Summit Scenic Lookout": {
+    "lat": -44.5883,
+    "lon": 169.6431,
+    "matched": "Lindis Pass",
+    "osm_name": "corrected by hand"
+  },
+  "Ahuriri River bridge State Highway 8 Omarama": {
+    "lat": -44.48788,
+    "lon": 169.9656,
+    "matched": "State Highway 8 Omarama",
+    "osm_name": "Omarama, Waitaki District, Canterbury, New Zealand / Aotearoa"
+  },
+  "Omarama, New Zealand": {
+    "lat": -44.48788,
+    "lon": 169.9656,
+    "matched": "Omarama, New Zealand",
+    "osm_name": "Omarama, Waitaki District, Canterbury, New Zealand / Aotearoa"
+  },
+  "Omarama Hot Tubs": {
+    "lat": -44.48473,
+    "lon": 169.97018,
+    "matched": "Omarama Hot Tubs",
+    "osm_name": "Hot Tubs Omarama, 29, Omarama Avenue, Omarama, Waitaki District, Canterbury, New Zealand / Aotearoa"
+  },
+  "High Country Salmon, Twizel": {
+    "lat": -44.29107,
+    "lon": 170.0845,
+    "matched": "High Country Salmon, Twizel",
+    "osm_name": "High Country Salmon, 2602, Twizel Omarama Road, Waitaki District, Canterbury, 9701, New Zealand / Aotearoa"
+  },
+  "Twizel, New Zealand": {
+    "lat": -44.25748,
+    "lon": 170.09941,
+    "matched": "Twizel, New Zealand",
+    "osm_name": "Twizel, Mackenzie District, Canterbury, 7901, New Zealand / Aotearoa"
+  },
+  "dump station Twizel": {
+    "lat": -44.2575,
+    "lon": 170.0994,
+    "matched": "Twizel",
+    "osm_name": "corrected by hand"
+  },
+  "Peter's Lookout, Ben Ohau": {
+    "lat": -44.089,
+    "lon": 170.1359,
+    "matched": "Peters Lookout",
+    "osm_name": "corrected by hand"
+  },
+  "White Horse Hill Campground, Aoraki Mount Cook": {
+    "lat": -43.71823,
+    "lon": 170.09289,
+    "matched": "White Horse Hill Campground, Aoraki Mount Cook",
+    "osm_name": "White Horse Hill Campground, Hooker Valley Track, Aoraki / Mount Cook, Mackenzie District, Canterbury, 7946, New Zealand"
+  },
+  "Tasman Glacier View": {
+    "lat": -43.6799,
+    "lon": 170.1827,
+    "matched": "Tasman Lake",
+    "osm_name": "corrected by hand"
+  },
+  "Hooker Valley Track": {
+    "lat": -43.7073,
+    "lon": 170.09987,
+    "matched": "Hooker Valley Track",
+    "osm_name": "Hooker Valley Track, Mackenzie District, Canterbury, 7946, New Zealand / Aotearoa"
+  },
+  "Sealy Tarns Track": {
+    "lat": -43.7153,
+    "lon": 170.08574,
+    "matched": "Sealy Tarns Track",
+    "osm_name": "Sealy Tarns Track, Mackenzie District, Canterbury, 7946, New Zealand / Aotearoa"
+  },
+  "Sir Edmund Hillary Alpine Centre": {
+    "lat": -43.73278,
+    "lon": 170.09311,
+    "matched": "Sir Edmund Hillary Alpine Centre",
+    "osm_name": "Sir Edmund Hillary Alpine Centre, Terrace Road, Aoraki / Mount Cook, Mackenzie District, Canterbury, 7946, New Zealand /"
+  },
+  "Lake Tekapo, New Zealand": {
+    "lat": -44.00452,
+    "lon": 170.47773,
+    "matched": "Lake Tekapo, New Zealand",
+    "osm_name": "Lake Tekapo, Mackenzie District, Canterbury, New Zealand / Aotearoa"
+  },
+  "Church of the Good Shepherd, Lake Tekapo": {
+    "lat": -44.00335,
+    "lon": 170.48247,
+    "matched": "Church of the Good Shepherd, Lake Tekapo",
+    "osm_name": "Church of the Good Shepherd, Pioneer Drive, Lake Tekapo, Mackenzie District, Canterbury, New Zealand / Aotearoa"
+  },
+  "University of Canterbury Mt John Observatory": {
+    "lat": -43.98541,
+    "lon": 170.46444,
+    "matched": "Canterbury Mt John Observatory",
+    "osm_name": "Mount John Observatory, Mount John Walkway, Lake Tekapo, Mackenzie District, Canterbury, New Zealand / Aotearoa"
+  },
+  "Fairlie Bakehouse, 74 Main Street, Fairlie": {
+    "lat": -44.09862,
+    "lon": 170.82945,
+    "matched": "Fairlie Bakehouse, 74 Main Street, Fairlie",
+    "osm_name": "Fairlie Bakehouse, 74, Main Street, Fairlie, Mackenzie District, Canterbury, 7925, New Zealand / Aotearoa"
+  },
+  "dump station Christchurch": {
+    "lat": -43.53992,
+    "lon": 172.60785,
+    "matched": "station Christchurch",
+    "osm_name": "Christchurch, Troup Drive, Tower Junction, Addington, Christchurch, Christchurch City, Canterbury, 8011, New Zealand / A"
+  },
+  "JUCY Campervan Christchurch Airport, 157 Orchard Road": {
+    "lat": -43.4893,
+    "lon": 172.54511,
+    "matched": "157 Orchard Road",
+    "osm_name": "Orchard Road, Christchurch Airport, Christchurch, Christchurch City, Canterbury, 8053, New Zealand / Aotearoa"
+  },
+  "Riverside Market Christchurch": {
+    "lat": -43.53391,
+    "lon": 172.634,
+    "matched": "Riverside Market Christchurch",
+    "osm_name": "Riverside Market, 96, Oxford Terrace, Christchurch Central, Christchurch, Christchurch City, Canterbury, 8011, New Zeala"
+  },
+  "Christchurch Botanic Gardens": {
+    "lat": -43.53026,
+    "lon": 172.62056,
+    "matched": "Christchurch Botanic Gardens",
+    "osm_name": "Christchurch Botanic Gardens, Christchurch Central, Linwood-Central-Heathcote Community, Christchurch City, Canterbury, "
+  },
+  "Punting On The Avon Antigua Boat Sheds": {
+    "lat": -43.53389,
+    "lon": 172.62795,
+    "matched": "Antigua Boat Sheds",
+    "osm_name": "Antigua Boat Sheds, 2, Cambridge Terrace, Christchurch Central, Christchurch, Christchurch City, Canterbury, 8013, New Z"
+  },
+  "Quake City Christchurch": {
+    "lat": -43.52871,
+    "lon": 172.63339,
+    "matched": "Quake City Christchurch",
+    "osm_name": "Quake City, Armagh Street, Christchurch Central, Linwood-Central-Heathcote Community, Christchurch City, Canterbury, 801"
+  },
+  "Cardboard Cathedral Christchurch": {
+    "lat": -43.5323,
+    "lon": 172.64306,
+    "matched": "Cardboard Cathedral Christchurch",
+    "osm_name": "Transitional Cathedral, 234, Hereford Street, Christchurch Central, Christchurch, Christchurch City, Canterbury, 8011, N"
+  },
+  "Christchurch Gondola": {
+    "lat": -43.58715,
+    "lon": 172.71202,
+    "matched": "Christchurch Gondola",
+    "osm_name": "Christchurch Gondola, Tunnel Road, Lyttelton Tunnel Depot, Heathcote Valley, Lyttelton, Christchurch, Christchurch City,"
+  },
+  "Lyttelton, New Zealand": {
+    "lat": -43.60247,
+    "lon": 172.72057,
+    "matched": "Lyttelton, New Zealand",
+    "osm_name": "Lyttelton, Banks Peninsula Community, Christchurch City, Canterbury, 8082, New Zealand / Aotearoa"
+  },
+  "Christchurch Airport": {
+    "lat": -43.48524,
+    "lon": 172.53548,
+    "matched": "Christchurch Airport",
+    "osm_name": "Christchurch Airport, Russley Road, Harewood, Christchurch, Christchurch City, Canterbury, 8053, New Zealand / Aotearoa"
+  },
+  "Wilmot Pass": {
+    "lat": -45.50918,
+    "lon": 167.19307,
+    "matched": "Wilmot Pass",
+    "osm_name": "Wilmot Pass, Fiordland Community, Southland District, Southland, New Zealand / Aotearoa"
+  },
+  "Doubtful Sound": {
+    "lat": -45.37388,
+    "lon": 167.08652,
+    "matched": "Doubtful Sound",
+    "osm_name": "Doubtful Sound / Patea, Fiordland Community, Southland District, Southland, New Zealand / Aotearoa"
+  },
+  "Manapouri": {
+    "lat": -45.56515,
+    "lon": 167.6134,
+    "matched": "Manapouri",
+    "osm_name": "Manapouri, Fiordland Community, Southland District, Southland, 7969, New Zealand / Aotearoa"
+  },
+  "Roys Peak Track": {
+    "lat": -44.68618,
+    "lon": 169.0613,
+    "matched": "Roys Peak Track",
+    "osm_name": "Roys Peak Track, Queenstown-Lakes District, Otago, New Zealand / Aotearoa"
+  },
+  "Roys Peak": {
+    "lat": -44.694,
+    "lon": 169.04873,
+    "matched": "Roys Peak",
+    "osm_name": "Roys Peak, Queenstown-Lakes District, Otago, New Zealand / Aotearoa"
+  },
+  "Queenstown, New Zealand": {
+    "lat": -45.03219,
+    "lon": 168.661,
+    "matched": "Queenstown, New Zealand",
+    "osm_name": "Queenstown, Queenstown-Lakes District, Otago, 9348, New Zealand / Aotearoa"
+  },
+  "Doubtful Sound, New Zealand": {
+    "lat": -45.37388,
+    "lon": 167.08652,
+    "matched": "Doubtful Sound, New Zealand",
+    "osm_name": "Doubtful Sound / Patea, Fiordland Community, Southland District, Southland, New Zealand / Aotearoa"
+  },
+  "Christchurch, New Zealand": {
+    "lat": -43.53095,
+    "lon": 172.63643,
+    "matched": "Christchurch, New Zealand",
+    "osm_name": "Christchurch, Christchurch City, Canterbury, New Zealand / Aotearoa"
+  }
+}

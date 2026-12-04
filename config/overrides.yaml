@@ -1,0 +1,11 @@
+# Per-photo fixes, keyed by the photo's file name as it is in Drive.
+#
+#   lat / lon / place:  pin it exactly ("place" is just the label shown)
+#   time:               the right NZ local time, "2026-11-21 13:05"
+#   hide: true          keep it off the site
+#
+# Example:
+# photos:
+#   DSC01234.JPG: {lat: -44.8151, lon: 168.1274, place: Key Summit}
+#   DSC01300.JPG: {hide: true}
+photos:
