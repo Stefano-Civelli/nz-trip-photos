@@ -82,6 +82,12 @@ class DriveSource:
             info, scopes=["https://www.googleapis.com/auth/drive.readonly"])
         self.http = AuthorizedSession(creds)
         self.root = folder_id
+        r = self.http.get(f"{self.API}/{folder_id}", params={"fields": "name, mimeType", "supportsAllDrives": True})
+        if r.status_code == 404:
+            sys.exit(f"Drive folder {folder_id} is not visible to {info['client_email']}. "
+                     "Share the folder with that address (Viewer).")
+        r.raise_for_status()
+        print(f"Drive folder: {r.json()['name']!r} (as {info['client_email']})")
 
     def _children(self, folder_id):
         token = None
