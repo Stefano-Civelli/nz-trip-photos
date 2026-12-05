@@ -153,6 +153,13 @@ button { font: inherit; color: inherit; }
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .tile:hover .cap, .tile:focus-visible .cap { opacity: 1; }
+.tile .who {  /* whose photo: S / M */
+  position: absolute; top: 6px; left: 6px; width: 20px; height: 20px; border-radius: 50%;
+  display: grid; place-items: center; font: 700 12px/1 var(--f-display);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .35); pointer-events: none;
+}
+.tile .who.p0 { background: var(--doc); color: var(--doc-ink); }
+.tile .who.p1 { background: var(--doc-ink); color: var(--doc); }
 .empty { color: var(--muted); padding: 40px 0; }
 
 /* ---------- map markers */

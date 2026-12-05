@@ -18,7 +18,7 @@ const [photos, trip] = await Promise.all([
 ]);
 
 const state = { person: "all", activeDay: null, visible: photos };
-const people = [...new Set(photos.map((p) => p.by).filter(Boolean))];
+const people = [...new Set(photos.map((p) => p.by).filter(Boolean))].sort();
 const dayById = Object.fromEntries(trip.days.map((d) => [d.id, d]));
 
 /* ------------------------------------------------------------ header + nav */
@@ -108,6 +108,7 @@ function layoutGrids() {
       const cap = [p.place, p.t && fmtTime.format(new Date(p.t))].filter(Boolean).join(" · ");
       return `<a class="tile" href="${large(p)}" data-id="${p.id}" style="${size};background-image:url(${p.ph})">` +
         `<img src="${thumb(p)}" alt="${esc(p.place || p.name)}" loading="lazy" decoding="async">` +
+        (p.by ? `<span class="who p${people.indexOf(p.by) % 2}" title="by ${esc(p.by)}">${esc(p.by[0].toUpperCase())}</span>` : "") +
         (cap ? `<span class="cap">${esc(cap)}</span>` : "") + `</a>`;
     }).join("")}</div>`).join("");
   }
