@@ -366,7 +366,28 @@ def nearest_anchor(t, pts):
     return pts[i]
 
 
-def place_photos(photos, itin, overrides):
+def resolve_periods(periods, itin):
+    """overrides.yaml `periods`: [{from, to, place, lat?, lon?}]. Without lat/lon, `place` must name an
+    itinerary stop (or a query in config/places.json)."""
+    known = {}
+    for d in itin["days"]:
+        for p in [pl for s in d["steps"] for pl in s["places"]] + [d["tonight"]]:
+            if "lat" in p:
+                for k in (p.get("name"), p.get("query")):
+                    if k:
+                        known[k.lower()] = [p["lat"], p["lon"]]
+    out = []
+    for x in periods or []:
+        pos = [x["lat"], x["lon"]] if "lat" in x and "lon" in x else known.get(str(x.get("place", "")).lower())
+        if not pos:
+            print(f"  ! period {x} has no lat/lon and its place isn't an itinerary stop; ignored")
+            continue
+        out.append((datetime.fromisoformat(str(x["from"])).replace(tzinfo=NZ),
+                    datetime.fromisoformat(str(x["to"])).replace(tzinfo=NZ), pos, x.get("place")))
+    return out
+
+
+def place_photos(photos, itin, overrides, periods=()):
     anchors = build_anchors(itin)
     gps_track = sorted((p["t"], p["meta"]["gps"]) for p in photos if p["t"] and p["meta"].get("gps"))
     gps_times = [g[0] for g in gps_track]
@@ -386,6 +407,10 @@ def place_photos(photos, itin, overrides):
             continue
         if p["meta"].get("gps"):
             p["pos"], p["loc"], p["place"] = p["meta"]["gps"], "gps", label_for(p["meta"]["gps"])
+            continue
+        per = next((x for x in periods if t and x[0] <= t <= x[1]), None)
+        if per:
+            p["pos"], p["loc"], p["place"] = per[2], "manual", per[3] or label_for(per[2])
             continue
         if t and gps_track:
             i = bisect.bisect_left(gps_times, t)
@@ -436,7 +461,9 @@ def main():
     itin = json.loads((CONFIG / "itinerary.json").read_text())
     clock_cfg = load_yaml("cameras.yaml")
     clocks = {"cameras": clock_cfg.get("cameras") or {}, "people": clock_cfg.get("people") or {}}
-    overrides = load_yaml("overrides.yaml").get("photos") or {}
+    ov = load_yaml("overrides.yaml")
+    overrides = ov.get("photos") or {}
+    periods = resolve_periods(ov.get("periods"), itin)
 
     photos = []
     for meta in cache.values():
@@ -447,7 +474,7 @@ def main():
         photos.append({"meta": meta, "t": t})
     trip_days = [datetime.fromisoformat(d["date"]).date() for d in itin["days"]]
     suggest_clocks(photos, trip_days, clocks)
-    place_photos(photos, itin, overrides)
+    place_photos(photos, itin, overrides, periods)
 
     photos.sort(key=lambda p: (p["t"] is None, p["t"] or datetime.min.replace(tzinfo=NZ), p["meta"]["name"]))
     out = []

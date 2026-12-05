@@ -8,12 +8,13 @@ Photos from our Nov 2026 South Island camper trip, shown day by day next to a ma
 
 ## Where a photo lands on the map
 
-1. `config/overrides.yaml`: a manual pin, if there is one.
+1. `config/overrides.yaml`: a manual pin for that photo, if there is one.
 2. The photo's own GPS (phones).
-3. A phone photo taken within 30 minutes (cameras without GPS).
-4. The itinerary: where the plan says we were at that time (`config/itinerary.json`).
+3. A `periods` entry in `config/overrides.yaml` ("11:00–14:00 on Nov 22 we were actually at X").
+4. A phone photo taken within 30 minutes (cameras without GPS).
+5. The itinerary: where the plan says we were at that time (`config/itinerary.json`).
 
-Camera clocks matter for 3 and 4. The build log lists every camera and suggests a setting for `config/cameras.yaml` when a clock looks shifted (e.g. left on Italian time).
+Camera clocks matter for 3–5. The build log lists every camera and suggests a setting for `config/cameras.yaml` when a clock looks shifted (e.g. left on Italian time).
 
 ## Files
 
@@ -23,7 +24,7 @@ Camera clocks matter for 3 and 4. The build log lists every camera and suggests 
 | `config/places.json` | Geocoder cache. Fix a wrong pin here, then run `tools/geocode.py`. |
 | `config/routes.json` | Road routes per day (from OSRM, fetched once by `tools/routes.py`). |
 | `config/cameras.yaml` | Camera clock settings. |
-| `config/overrides.yaml` | Per-photo fixes: position, time, hide. |
+| `config/overrides.yaml` | Fixes: time ranges spent off-plan, and per-photo position, time, hide. |
 | `build-cache.json` | What has been processed (checksums + EXIF). Generated. |
 | `site/p/` | Previews (`<id>-t.webp` thumbnails, `<id>-l.webp` 2048px). Generated. |
 

@@ -1,11 +1,21 @@
-# Per-photo fixes, keyed by the photo's file name as it is in Drive.
+# Fixes for where/when photos were taken. Times are NZ local time.
 #
-#   lat / lon / place:  pin it exactly ("place" is just the label shown)
-#   time:               the right NZ local time, "2026-11-21 13:05"
+# periods: "between these times we were actually here", for when the day went off-plan.
+#   Applies to every photo in the range that has no GPS of its own.
+#   `place` is the label shown; it can also just name an itinerary stop (e.g. "Te Anau lakefront")
+#   instead of giving lat/lon.
+#
+# photos: per-photo fixes, keyed by file name as it is in Drive.
+#   lat / lon / place:  pin it exactly
+#   time:               the right NZ time, "2026-11-21 13:05"
 #   hide: true          keep it off the site
 #
-# Example:
+# Examples:
+# periods:
+#   - {from: "2026-11-22 11:00", to: "2026-11-22 14:00", place: Te Anau lakefront}
+#   - {from: "2026-11-25 17:00", to: "2026-11-25 19:00", place: Lake Hāwea, lat: -44.61, lon: 169.25}
 # photos:
-#   DSC01234.JPG: {lat: -44.8151, lon: 168.1274, place: Key Summit}
-#   DSC01300.JPG: {hide: true}
+#   DSCF0123.JPG: {lat: -44.8151, lon: 168.1274, place: Key Summit}
+#   DSCF0300.JPG: {hide: true}
+periods:
 photos:
