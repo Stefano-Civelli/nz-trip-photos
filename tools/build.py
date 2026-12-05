@@ -196,6 +196,15 @@ def make_previews(data: bytes, pid: str) -> dict:
 def ingest(source, cache: dict) -> dict:
     items = list(source.list())
     seen = set()
+    # A file uploaded again (or moved between folders) gets a new Drive ID but keeps its checksum:
+    # reuse its previews instead of downloading it again.
+    keys = {it["key"] for it in items}
+    gone = {v["checksum"]: k for k, v in cache.items() if k not in keys and v.get("checksum")}
+    for it in items:
+        old = gone.pop(it["checksum"], None) if it["key"] not in cache and it["checksum"] else None
+        if old:
+            cache[it["key"]] = {**cache.pop(old), "name": it["name"], "folder": it["folder"],
+                                "size": it["size"], "original": it["original"]}
     todo = [it for it in items if cache.get(it["key"], {}).get("checksum") != it["checksum"]]
     print(f"source: {len(items)} photos, {len(todo)} new or changed", flush=True)
 
