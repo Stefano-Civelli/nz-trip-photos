@@ -302,4 +302,4 @@ const deep = location.hash.match(/^#p=([\w-]+)/);
 const dayLink = location.hash.length > 1 && !deep && document.getElementById(location.hash.slice(1));
 if (deep) openPhoto(deep[1]);
 else if (dayLink) dayLink.scrollIntoView();
-else setActiveDay(trip.days[0].id);
+else setActiveDay($("#feed [data-day]")?.dataset.day ?? trip.days[0].id);  // first day that has photos
