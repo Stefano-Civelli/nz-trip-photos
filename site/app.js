@@ -69,9 +69,14 @@ function dayHeader(day, items) {
 
 function render() {
   state.visible = state.person === "all" ? photos : photos.filter((p) => p.by === state.person);
-  feed.innerHTML = groups().map(({ day, items }) =>
+  const gs = groups();
+  const counts = Object.fromEntries(gs.map((g) => [g.day.id, g.items.length]));
+  for (const a of $("#days").children) a.classList.toggle("none", !counts[a.dataset.day]);
+  const shown = gs.filter((g) => g.items.length);
+  feed.innerHTML = shown.length ? shown.map(({ day, items }) =>
     `<section class="day" id="${day.id}" data-day="${day.id}">${dayHeader(day, items)}
-      <div class="grid" data-day="${day.id}">${items.length ? "" : `<p class="empty">No photos this day.</p>`}</div></section>`).join("");
+      <div class="grid" data-day="${day.id}"></div></section>`).join("")
+    : `<p class="empty">Photos coming soon.</p>`;
   layoutGrids();
   observeDays();
   updateMarkers();
@@ -293,6 +298,8 @@ addEventListener("keydown", (e) => { if (e.key === "Escape") document.body.class
 /* ------------------------------------------------------------ go */
 
 render();
-const deep = location.hash.match(/^#p=(\w+)/);
+const deep = location.hash.match(/^#p=([\w-]+)/);
+const dayLink = location.hash.length > 1 && !deep && document.getElementById(location.hash.slice(1));
 if (deep) openPhoto(deep[1]);
+else if (dayLink) dayLink.scrollIntoView();
 else setActiveDay(trip.days[0].id);

@@ -78,6 +78,7 @@ button { font: inherit; color: inherit; }
 .days a small { display: block; font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin-top: 1px; }
 .days a:hover { color: var(--ink); background: var(--tile); }
 .days a.on { background: var(--doc); color: var(--doc-ink); }
+.days a.none { opacity: .35; pointer-events: none; }
 .people { display: flex; gap: 4px; flex: none; }
 .people button {
   border: 1px solid var(--line); background: transparent; border-radius: 999px;
