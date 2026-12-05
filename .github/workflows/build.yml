@@ -31,6 +31,7 @@ jobs:
         env:
           GDRIVE_SA_KEY: ${{ secrets.GDRIVE_SA_KEY }}
           FOLDER: ${{ vars.GDRIVE_FOLDER_ID }}
+          PYTHONUNBUFFERED: "1"    # show progress live in the log
         run: |
           if [ -n "$FOLDER" ] && [ -n "$GDRIVE_SA_KEY" ]; then
             python tools/build.py --drive "$FOLDER"
@@ -50,6 +51,9 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -q -m "Update photos ($(git diff --cached --name-only -- site/p | grep -c -- '-l.webp' || true) preview files changed)"
+            # Someone may have pushed while we were building: replay our commit on top.
+            # On a clash in generated files, ours (the build's output) wins.
+            git pull -q --rebase -X theirs origin main
             git push -q
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi

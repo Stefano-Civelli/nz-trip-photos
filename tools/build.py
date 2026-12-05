@@ -23,6 +23,7 @@ import math
 import os
 import sys
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -46,6 +47,7 @@ NZ = ZoneInfo("Pacific/Auckland")
 
 THUMB_EDGE, THUMB_Q = 640, 72  # grid tiles; ~40-70 KB
 LARGE_EDGE, LARGE_Q = 2048, 80  # lightbox; ~300-600 KB
+WORKERS = 4                     # photos processed in parallel (GitHub runners have 4 cores)
 IMAGE_EXT = {".jpg", ".jpeg", ".heic", ".heif", ".png", ".webp", ".tif", ".tiff"}
 DAY_STARTS_AT = 4  # photos before 4am belong to the previous day (stargazing!)
 NEARBY_MINUTES = 30  # how close in time a GPS photo must be to lend its position
@@ -195,17 +197,25 @@ def ingest(source, cache: dict) -> dict:
     items = list(source.list())
     seen = set()
     todo = [it for it in items if cache.get(it["key"], {}).get("checksum") != it["checksum"]]
-    print(f"source: {len(items)} photos, {len(todo)} new or changed")
-    for i, it in enumerate(todo, 1):
+    print(f"source: {len(items)} photos, {len(todo)} new or changed", flush=True)
+
+    def work(it):
         pid = hashlib.sha1(it["key"].encode()).hexdigest()[:12]
-        print(f"  [{i}/{len(todo)}] {it['folder']}/{it['name']}")
-        try:
-            meta = make_previews(source.read(it), pid)
-        except Exception as e:  # one bad file must not kill the build
-            print(f"    ! failed: {e}")
-            continue
-        cache[it["key"]] = {"id": pid, "name": it["name"], "folder": it["folder"], "checksum": it["checksum"],
-                            "size": it["size"], "original": it["original"], **meta}
+        return pid, make_previews(source.read(it), pid)
+
+    # Download and encode a few at a time: Drive I/O and Pillow's resize/encode both release the GIL.
+    with ThreadPoolExecutor(WORKERS) as pool:
+        futures = {pool.submit(work, it): it for it in todo}
+        for i, fut in enumerate(as_completed(futures), 1):
+            it = futures[fut]
+            try:
+                pid, meta = fut.result()
+            except Exception as e:  # one bad file must not kill the build
+                print(f"  [{i}/{len(todo)}] {it['folder']}/{it['name']}  ! failed: {e}", flush=True)
+                continue
+            print(f"  [{i}/{len(todo)}] {it['folder']}/{it['name']}", flush=True)
+            cache[it["key"]] = {"id": pid, "name": it["name"], "folder": it["folder"], "checksum": it["checksum"],
+                                "size": it["size"], "original": it["original"], **meta}
     for it in items:
         seen.add(it["key"])
     for key in [k for k in cache if k not in seen]:
