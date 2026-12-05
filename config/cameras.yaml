@@ -9,7 +9,7 @@
 # person entry. Anything without a setting is assumed to be on NZ time.
 people:
   Stefano: {clock: Australia/Brisbane}
-  # <partner folder name>: {clock: America/New_York}
+  Misha: {clock: America/New_York}
 
 cameras:
   # "SONY ILCE-6400": {clock: Australia/Brisbane, adjust_minutes: -3}
