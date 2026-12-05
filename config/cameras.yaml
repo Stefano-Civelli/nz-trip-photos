@@ -4,7 +4,12 @@
 #   clock:           an IANA timezone (Europe/Rome, Pacific/Auckland) or a fixed offset ("+01:00")
 #   adjust_minutes:  optional; fixes a clock that was simply fast or slow (e.g. -7)
 #
-# Phones record their own timezone and need no entry. Unlisted cameras are assumed to be on NZ time.
-# Names must match the build output exactly.
+# Settings can be per person (the Drive subfolder name) or per camera model (as printed by the build).
+# A camera entry wins over a person entry. Phones record their own timezone and are never changed by a
+# person entry. Anything without a setting is assumed to be on NZ time.
+people:
+  Stefano: {clock: Australia/Brisbane}
+  # <partner folder name>: {clock: America/New_York}
+
 cameras:
-  # "SONY ILCE-6400": {clock: Europe/Rome}
+  # "SONY ILCE-6400": {clock: Australia/Brisbane, adjust_minutes: -3}

@@ -232,7 +232,26 @@ def camera_key(meta: dict) -> str:
     return meta["camera"]
 
 
-def nz_time(meta: dict, cameras: dict):
+def person_of(meta: dict) -> str:
+    return (meta.get("folder") or "").split("/")[0]
+
+
+def clock_for(meta: dict, clocks: dict):
+    """Which timezone a photo's clock was on, plus a fixed correction and where the setting came from.
+    Order: an explicit camera entry > the device's own timezone tag (phones) > the person's entry > NZ."""
+    cam = clocks["cameras"].get(camera_key(meta)) or {}
+    if cam.get("clock"):
+        return clock_tz(cam["clock"]), cam.get("adjust_minutes", 0), f"camera setting {cam['clock']}"
+    if meta.get("offset"):
+        return parse_offset(meta["offset"]), cam.get("adjust_minutes", 0), "device timezone"
+    who = person_of(meta).lower()
+    per = next((v for k, v in clocks["people"].items() if k.lower() == who), None) or {}
+    if per.get("clock"):
+        return clock_tz(per["clock"]), per.get("adjust_minutes", 0), f"{person_of(meta)}'s setting {per['clock']}"
+    return NZ, cam.get("adjust_minutes", 0), "default Pacific/Auckland"
+
+
+def nz_time(meta: dict, clocks: dict):
     """Return the NZ local time a photo was taken, or None."""
     if not meta.get("taken"):
         return None
@@ -240,24 +259,17 @@ def nz_time(meta: dict, cameras: dict):
         naive = datetime.strptime(meta["taken"][:19], "%Y:%m:%d %H:%M:%S")
     except ValueError:
         return None
-    cfg = cameras.get(camera_key(meta)) or {}
-    if cfg.get("clock"):
-        tz = clock_tz(cfg["clock"])
-    elif meta.get("offset"):
-        tz = parse_offset(meta["offset"])
-    else:
-        tz = NZ
-    t = naive.replace(tzinfo=tz).astimezone(NZ) + timedelta(minutes=cfg.get("adjust_minutes", 0))
-    return t
+    tz, adjust, _ = clock_for(meta, clocks)
+    return naive.replace(tzinfo=tz).astimezone(NZ) + timedelta(minutes=adjust)
 
 
-def suggest_clocks(photos, trip_days, cameras):
-    """For each camera, find the clock setting that best puts its photos (a) at plausible hours on
-    trip days and (b) next to phone photos, whose clocks are reliable. Prints a suggestion."""
-    by_cam = defaultdict(list)
+def suggest_clocks(photos, trip_days, clocks):
+    """For each person's camera, check that the clock setting puts its photos (a) at plausible hours on
+    trip days and (b) next to phone photos, whose clocks are reliable. Suggests a fix when it doesn't."""
+    groups = defaultdict(list)
     for p in photos:
         if p["meta"].get("taken"):
-            by_cam[camera_key(p["meta"])].append(p["meta"])
+            groups[(person_of(p["meta"]), camera_key(p["meta"]))].append(p)
     reliable = sorted(p["t"] for p in photos if p["t"] and p["meta"].get("offset"))
     first, last = trip_days[0], trip_days[-1]
     near = timedelta(minutes=15)
@@ -265,32 +277,31 @@ def suggest_clocks(photos, trip_days, cameras):
     def naive(m):
         return datetime.strptime(m["taken"][:19], "%Y:%m:%d %H:%M:%S")
 
+    def score(times):
+        plausible = paired = 0
+        for t in times:
+            plausible += first <= trip_day(t) <= last and 5 <= t.hour <= 23
+            i = bisect.bisect_left(reliable, t - near)
+            paired += i < len(reliable) and reliable[i] <= t + near
+        return plausible / len(times), paired / len(times)
+
     print("\ncamera clocks:")
-    for cam, metas in sorted(by_cam.items()):
-        if all(m.get("offset") for m in metas) and cam not in cameras:
-            print(f"  {cam!r}: {len(metas)} photos, device records its timezone")
+    for (who, cam), ps in sorted(groups.items()):
+        _, _, source = clock_for(ps[0]["meta"], clocks)
+        label = f"{who or '(no folder)'} / {cam}: {len(ps)} photos"
+        if source == "device timezone":
+            print(f"  {label}, device records its timezone")
             continue
-
-        def score(tz):
-            plausible = paired = 0
-            for m in metas:
-                t = naive(m).replace(tzinfo=tz).astimezone(NZ)
-                plausible += first <= trip_day(t) <= last and 5 <= t.hour <= 23
-                i = bisect.bisect_left(reliable, t - near)
-                paired += i < len(reliable) and reliable[i] <= t + near
-            return plausible / len(metas), paired / len(metas)
-
-        cfg = cameras.get(cam) or {}
-        cur_tz = clock_tz(cfg["clock"]) if cfg.get("clock") else NZ
-        cur = score(cur_tz)
-        cands = {h: score(timezone(timedelta(hours=h))) for h in range(-12, 15)}
+        cur = score([p["t"] for p in ps if p["t"]] or [datetime.min.replace(tzinfo=NZ)])
+        cands = {h: score([naive(p["meta"]).replace(tzinfo=timezone(timedelta(hours=h))).astimezone(NZ) for p in ps])
+                 for h in range(-12, 15)}
         best = max(cands, key=lambda h: (cands[h][1] + cands[h][0], -abs(h - 13)))
-        print(f"  {cam!r}: {len(metas)} photos, clock={cfg.get('clock', 'Pacific/Auckland (default)')}: "
-              f"{cur[0]:.0%} at plausible trip times, {cur[1]:.0%} within 15 min of a phone photo")
+        print(f"  {label}, using {source}: {cur[0]:.0%} at plausible trip times, "
+              f"{cur[1]:.0%} within 15 min of a phone photo")
         b = cands[best]
         if sum(b) > sum(cur) + 0.15:
             print(f"    -> clock looks set to UTC{best:+d} ({b[0]:.0%} plausible, {b[1]:.0%} next to phone photos). "
-                  f"Add to config/cameras.yaml:\n         \"{cam}\": {{clock: \"{best:+03d}:00\"}}")
+                  f"Add to config/cameras.yaml under cameras:\n         \"{cam}\": {{clock: \"{best:+03d}:00\"}}")
 
 
 # ---------------------------------------------------------------- place
@@ -423,7 +434,8 @@ def main():
         print("no source given: re-placing cached photos only")
 
     itin = json.loads((CONFIG / "itinerary.json").read_text())
-    cameras = load_yaml("cameras.yaml").get("cameras") or {}
+    clock_cfg = load_yaml("cameras.yaml")
+    clocks = {"cameras": clock_cfg.get("cameras") or {}, "people": clock_cfg.get("people") or {}}
     overrides = load_yaml("overrides.yaml").get("photos") or {}
 
     photos = []
@@ -431,10 +443,10 @@ def main():
         o = overrides.get(meta["name"], {})
         if o.get("hide"):
             continue
-        t = (datetime.fromisoformat(o["time"]).replace(tzinfo=NZ) if o.get("time") else nz_time(meta, cameras))
+        t = (datetime.fromisoformat(o["time"]).replace(tzinfo=NZ) if o.get("time") else nz_time(meta, clocks))
         photos.append({"meta": meta, "t": t})
     trip_days = [datetime.fromisoformat(d["date"]).date() for d in itin["days"]]
-    suggest_clocks(photos, trip_days, cameras)
+    suggest_clocks(photos, trip_days, clocks)
     place_photos(photos, itin, overrides)
 
     photos.sort(key=lambda p: (p["t"] is None, p["t"] or datetime.min.replace(tzinfo=NZ), p["meta"]["name"]))
