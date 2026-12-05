@@ -323,7 +323,7 @@
     {
       "id": "nov21",
       "date": "2026-11-21",
-      "title": "Milford Road · Milford Sound · Key Summit",
+      "title": "Milford Road · Key Summit",
       "tonight": {
         "name": "Te Anau",
         "query": "Tasman Holiday Parks Te Anau",
@@ -340,7 +340,7 @@
         {
           "time": "07:00",
           "drive": true,
-          "text": "Leave Te Anau with a full tank.",
+          "text": "Leave Te Anau for the Milford Road.",
           "places": []
         },
         {
@@ -370,52 +370,20 @@
           ]
         },
         {
-          "time": "08:20",
-          "drive": true,
-          "text": "Past The Divide to the Homer Tunnel. The lights can hold you up to 15 min.",
-          "places": [
-            {
-              "name": "Homer Tunnel",
-              "query": "Homer Tunnel, Southland",
-              "lat": -44.76419,
-              "lon": 167.98103
-            }
-          ]
-        },
-        {
-          "time": "09:45",
+          "time": "08:45",
           "drive": false,
-          "text": "Milford foreshore walk and viewpoints before the coach crowds, about 1 hr. Bring repellent; the sandflies are fierce.",
+          "text": "Key Summit from The Divide, about 3 hr return.",
           "places": [
             {
-              "name": "Milford foreshore walk",
-              "query": "Milford Sound Foreshore Walk",
-              "lat": -44.67165,
-              "lon": 167.92448
+              "name": "Key Summit",
+              "query": "Key Summit Trail",
+              "lat": -44.8151,
+              "lon": 168.1274
             }
           ]
         },
         {
-          "time": "10:45",
-          "drive": true,
-          "text": "Head back. Stop at Monkey Creek and the tunnel area for kea (don't feed them; they chew rubber seals), then The Chasm.",
-          "places": [
-            {
-              "name": "Monkey Creek",
-              "query": "Monkey Creek, Milford Sound Highway",
-              "lat": -44.80219,
-              "lon": 168.00775
-            },
-            {
-              "name": "The Chasm",
-              "query": "The Chasm Walk, Fiordland",
-              "lat": -44.6737,
-              "lon": 167.9527
-            }
-          ]
-        },
-        {
-          "time": "12:10",
+          "time": "12:00",
           "drive": false,
           "text": "Picnic lunch at The Divide.",
           "places": [
@@ -428,28 +396,9 @@
           ]
         },
         {
-          "time": "12:40",
-          "drive": false,
-          "text": "Key Summit from The Divide.",
-          "places": [
-            {
-              "name": "Key Summit",
-              "query": "Key Summit Trail",
-              "lat": -44.8151,
-              "lon": 168.1274
-            }
-          ]
-        },
-        {
-          "time": "15:55",
+          "time": "12:45",
           "drive": true,
           "text": "Back to Te Anau, ≈ 1 h 15.",
-          "places": []
-        },
-        {
-          "time": "17:10",
-          "drive": false,
-          "text": "Home with about 4 hr of daylight to spare.",
           "places": []
         }
       ]
@@ -745,7 +694,7 @@
     {
       "id": "nov25",
       "date": "2026-11-25",
-      "title": "Wānaka · Roys Peak + Blue Pools",
+      "title": "Wānaka · Roys Peak",
       "tonight": {
         "name": "Wānaka",
         "query": "Hampshire Holiday Parks Glendhu Bay",
@@ -812,28 +761,9 @@
           ]
         },
         {
-          "time": "12:45",
-          "drive": true,
-          "text": "North past Lake Hāwea to Blue Pools, ≈ 1 h 15.",
-          "places": [
-            {
-              "name": "Blue Pools",
-              "query": "Blue Pools Track, Makarora",
-              "lat": -44.16153,
-              "lon": 169.2718
-            }
-          ]
-        },
-        {
           "time": "14:00",
-          "drive": false,
-          "text": "Blue Pools walk with swing bridges, ≈ 1 hr return.",
-          "places": []
-        },
-        {
-          "time": "15:00",
           "drive": true,
-          "text": "Back to Glendhu Bay, ≈ 1 h 30.",
+          "text": "Back to Glendhu Bay.",
           "places": [
             {
               "name": "Glendhu Bay",
@@ -1046,19 +976,6 @@
           "drive": false,
           "text": "Breakfast.",
           "places": []
-        },
-        {
-          "time": "10:30",
-          "drive": false,
-          "text": "Sealy Tarns.",
-          "places": [
-            {
-              "name": "Sealy Tarns",
-              "query": "Sealy Tarns Track",
-              "lat": -43.7153,
-              "lon": 170.08574
-            }
-          ]
         },
         {
           "time": "14:00",
@@ -1277,19 +1194,6 @@
               "query": "Christchurch Gondola",
               "lat": -43.58715,
               "lon": 172.71202
-            }
-          ]
-        },
-        {
-          "time": "16:00",
-          "drive": false,
-          "text": "Lyttelton for the harbour and an early dinner.",
-          "places": [
-            {
-              "name": "Lyttelton",
-              "query": "Lyttelton, New Zealand",
-              "lat": -43.60247,
-              "lon": 172.72057
             }
           ]
         },
