@@ -18,4 +18,11 @@
 #   DSCF0123.JPG: {lat: -44.8151, lon: 168.1274, place: Key Summit}
 #   DSCF0300.JPG: {hide: true}
 periods:
+  # Nov 28 ran about an hour behind the plan: we left Mt Cook after 8, stopped at Lake Pukaki,
+  # reached Tekapo around 10 and stayed for the lupins until after 11. No photos from Mt John or Fairlie.
+  - {from: "2026-11-28 04:00", to: "2026-11-28 08:10", place: White Horse Hill Campground}
+  - {from: "2026-11-28 08:10", to: "2026-11-28 08:52", place: "Mt Cook Road, along Lake Pukaki", lat: -44.089, lon: 170.1359}
+  - {from: "2026-11-28 08:52", to: "2026-11-28 09:40", place: Lake Pukaki, lat: -44.185, lon: 170.15}
+  - {from: "2026-11-28 09:40", to: "2026-11-28 10:30", place: Church of the Good Shepherd}
+  - {from: "2026-11-28 10:30", to: "2026-11-28 11:40", place: Tekapo}
 photos:
