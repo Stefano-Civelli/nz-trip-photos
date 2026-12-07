@@ -29,7 +29,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import yaml
-from PIL import Image, ImageOps
+from PIL import Image, ImageCms, ImageOps
 
 try:
     import pillow_heif
@@ -172,10 +172,27 @@ def read_exif(img: Image.Image) -> dict:
     }
 
 
+SRGB = ImageCms.createProfile("sRGB")
+
+
+def to_srgb(img: Image.Image) -> Image.Image:
+    """Previews are saved without a colour profile, so browsers read them as sRGB. Convert wide-gamut
+    photos (Display P3 from iPhones and Lightroom renditions) first, or they look washed out."""
+    icc = img.info.get("icc_profile")
+    if icc:
+        try:
+            src = ImageCms.ImageCmsProfile(io.BytesIO(icc))
+            if "srgb" not in ImageCms.getProfileDescription(src).lower():
+                return ImageCms.profileToProfile(img, src, SRGB, outputMode="RGB")
+        except (ImageCms.PyCMSError, OSError, ValueError):
+            pass  # unreadable profile: fall back to the pixels as they are
+    return img.convert("RGB")
+
+
 def make_previews(data: bytes, pid: str) -> dict:
     img = Image.open(io.BytesIO(data))
     meta = read_exif(img)
-    img = ImageOps.exif_transpose(img).convert("RGB")
+    img = to_srgb(ImageOps.exif_transpose(img))
     w, h = img.size
     PREVIEWS.mkdir(parents=True, exist_ok=True)
     for name, edge, q in (("l", LARGE_EDGE, LARGE_Q), ("t", THUMB_EDGE, THUMB_Q)):
