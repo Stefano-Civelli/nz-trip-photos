@@ -27,17 +27,17 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
 
-      - name: Fetch new photos from Drive and place them
+      - name: Fetch new photos from Drive and Lightroom and place them
         env:
           GDRIVE_SA_KEY: ${{ secrets.GDRIVE_SA_KEY }}
           FOLDER: ${{ vars.GDRIVE_FOLDER_ID }}
           PYTHONUNBUFFERED: "1"    # show progress live in the log
         run: |
           if [ -n "$FOLDER" ] && [ -n "$GDRIVE_SA_KEY" ]; then
-            python tools/build.py --drive "$FOLDER"
+            python tools/build.py --drive "$FOLDER" --lightroom
           else
-            echo "::warning::GDRIVE_FOLDER_ID variable or GDRIVE_SA_KEY secret not set; only re-placing cached photos"
-            python tools/build.py
+            echo "::warning::GDRIVE_FOLDER_ID variable or GDRIVE_SA_KEY secret not set; skipping Drive"
+            python tools/build.py --lightroom
           fi
 
       - name: Commit previews and data

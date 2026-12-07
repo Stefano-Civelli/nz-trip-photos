@@ -2,11 +2,12 @@
 
     python tools/build.py --drive FOLDER_ID       # CI: service-account key in $GDRIVE_SA_KEY (JSON text)
     python tools/build.py --local path/to/photos  # local testing without Drive
+    python tools/build.py --lightroom             # the shared albums in config/lightroom.yaml (combines with either)
 
 Two phases:
   1. Ingest (slow, incremental): for every image not yet processed (or whose checksum changed),
      download it, write a thumbnail + a large WebP preview, and record its EXIF in build-cache.json.
-     Images that disappeared from the source are dropped.
+     Images that disappeared from a source are dropped; photos from sources not given this run are kept.
   2. Place (fast, every run): turn camera clocks into NZ time (config/cameras.yaml), find each
      photo's location (manual override > own GPS > a phone photo taken around the same time >
      the itinerary), and write site/data/photos.json + site/data/trip.json.
@@ -21,6 +22,7 @@ import io
 import json
 import math
 import os
+import re
 import sys
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -56,6 +58,8 @@ NEARBY_MINUTES = 30  # how close in time a GPS photo must be to lend its positio
 # ---------------------------------------------------------------- sources
 
 class LocalSource:
+    prefix = "local:"
+
     def __init__(self, folder: str):
         self.folder = Path(folder).expanduser().resolve()
 
@@ -72,6 +76,7 @@ class LocalSource:
 
 
 class DriveSource:
+    prefix = "drive:"
     API = "https://www.googleapis.com/drive/v3/files"
 
     def __init__(self, folder_id: str):
@@ -125,6 +130,128 @@ class DriveSource:
         return r.content
 
 
+class LightroomSource:
+    """A Lightroom shared album, read through its public share link: no Adobe account or API key.
+
+    Lightroom serves edited renditions, not originals, so a photo's preview is made from its 2048 px
+    rendition (Lightroom edits show up on the site) and its time, camera and GPS come from the album
+    listing, because renditions carry no EXIF. Albums are listed in config/lightroom.yaml.
+    """
+    prefix = "lr:"
+    WEB = "https://lightroom.adobe.com"
+
+    def __init__(self, person: str, share_url: str):
+        import requests
+
+        self.person = person
+        self.http = requests.Session()
+        self.http.headers["User-Agent"] = "nz-trip-photos-build"
+        r = self.http.get(share_url, timeout=30)  # adobe.ly links redirect to lightroom.adobe.com/shares/<id>
+        r.raise_for_status()
+        space, album = self._attr(r.text, "spaceAttributes"), self._attr(r.text, "albumAttributes")
+        if not space or not album:
+            sys.exit(f"{share_url} doesn't look like a Lightroom shared album (no album on the page)")
+        self.album = album["id"]
+        self.base = f"{self.WEB}/v2/spaces/{space['id']}/"
+        opts = space.get("payload") or {}
+        print(f"Lightroom album: {(album.get('payload') or {}).get('name')!r} -> {person}")
+        if not opts.get("metadata"):
+            print("  ! the share link hides metadata: show it in the link's settings in Lightroom, "
+                  "or these photos have no time or camera")
+        if not opts.get("location"):
+            print("  ! the share link hides location: show it in the link's settings in Lightroom, "
+                  "or GPS is ignored")
+
+    @staticmethod
+    def _attr(html: str, name: str):
+        i = html.find(f"{name}:")
+        if i < 0:
+            return None
+        return json.JSONDecoder().raw_decode(html, html.index("{", i))[0]
+
+    def _get_json(self, url):
+        r = self.http.get(url, timeout=60)
+        r.raise_for_status()
+        text = r.text
+        return json.loads(text.split("\n", 1)[1] if text.startswith("while") else text)  # "while (1) {}" guard
+
+    def list(self):
+        url = f"{self.base}albums/{self.album}/assets?embed=asset&subtype=image&limit=500"
+        while url:
+            page = self._get_json(url)
+            for res in page.get("resources", []):
+                a = res.get("asset") or {}
+                href = ((a.get("links") or {}).get("/rels/rendition_type/2048") or {}).get("href")
+                p = a.get("payload") or {}
+                name = (p.get("importSource") or {}).get("fileName") or f"{a.get('id')}.jpg"
+                if not href:
+                    print(f"  skip (no rendition yet): {self.person}/{name}")
+                    continue
+                meta = lightroom_meta(p)
+                # The rendition URL names the edit revision, so a Lightroom edit (or a changed capture
+                # time or pin) gives a new checksum and the photo is processed again.
+                stamp = json.dumps([href, meta], sort_keys=True)
+                yield {"key": f"lr:{a['id']}", "name": name, "folder": self.person,
+                       "checksum": hashlib.sha1(stamp.encode()).hexdigest(),
+                       "size": (p.get("importSource") or {}).get("fileSize", 0),
+                       "original": None, "_url": self.base + href, "meta": meta}
+            nxt = ((page.get("links") or {}).get("next") or {}).get("href")
+            url = self.base + nxt if nxt else None
+
+    def read(self, item) -> bytes:
+        r = self.http.get(item["_url"], timeout=120)
+        r.raise_for_status()
+        return r.content
+
+
+def _ratio(v):
+    """XMP rationals come as [numerator, denominator]."""
+    if isinstance(v, list) and len(v) == 2:
+        return v[0] / v[1] if v[1] else None
+    return _num(v)
+
+
+def _xmp_coord(v):
+    """XMP GPS: "45,1.8S" (degrees, decimal minutes) or "45,1,48S"."""
+    m = re.fullmatch(r"(\d+(?:\.\d+)?),(\d+(?:\.\d+)?)(?:,(\d+(?:\.\d+)?))?([NSEW])", str(v or "").strip())
+    if not m:
+        return None
+    d = float(m[1]) + float(m[2]) / 60 + float(m[3] or 0) / 3600
+    return -d if m[4] in "SW" else d
+
+
+def lightroom_meta(p: dict) -> dict:
+    """The same fields read_exif() gives, from a Lightroom asset's payload."""
+    xmp = p.get("xmp") or {}
+    ex, tiff = xmp.get("exif") or {}, xmp.get("tiff") or {}
+    taken = offset = None
+    m = re.match(r"(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d):(\d\d)(?:\.\d+)?([+-]\d\d:\d\d)?",
+                 p.get("captureDate") or ex.get("DateTimeOriginal") or "")
+    if m and m[1] != "0000":
+        taken = "{}:{}:{} {}:{}:{}".format(*m.groups()[:6])  # camera clock, like EXIF DateTimeOriginal
+        offset = m[7]  # "Z" is deliberately not matched: treat it as "timezone unknown"
+    loc = p.get("location") or {}
+    lat, lon = _num(loc.get("latitude")), _num(loc.get("longitude"))
+    if lat is None or lon is None:
+        lat, lon = _xmp_coord(ex.get("GPSLatitude")), _xmp_coord(ex.get("GPSLongitude"))
+    gps = [round(lat, 6), round(lon, 6)] if lat is not None and lon is not None and (lat or lon) else None
+    dev, imp = p.get("develop") or {}, p.get("importSource") or {}
+    return {
+        "taken": taken, "offset": offset,
+        "camera": camera_name(tiff.get("Make"), tiff.get("Model")),
+        "serial": None,
+        "lens": (xmp.get("aux") or {}).get("Lens"),
+        "f": _ratio(ex.get("FNumber")),
+        "exposure": _ratio(ex.get("ExposureTime")),
+        "iso": _num(ex.get("ISOSpeedRatings")),
+        "focal": _ratio(ex.get("FocalLength")),
+        "gps": gps,
+        # original pixel size (after Lightroom's crop), for the lightbox's info line
+        "w": dev.get("croppedWidth") or imp.get("originalWidth"),
+        "h": dev.get("croppedHeight") or imp.get("originalHeight"),
+    }
+
+
 # ---------------------------------------------------------------- ingest
 
 def _num(v):
@@ -150,18 +277,21 @@ def _gps(gps: dict):
     return [round(lat, 6), round(lon, 6)]
 
 
+def camera_name(make, model) -> str:
+    if make and model and model.lower().startswith(make.split()[0].lower()):
+        make = None  # "Canon" + "Canon EOS R6" -> "Canon EOS R6"
+    return " ".join(x for x in (make, model) if x) or "unknown"
+
+
 def read_exif(img: Image.Image) -> dict:
     exif = img.getexif()
     sub = exif.get_ifd(0x8769)
     gps = exif.get_ifd(0x8825)
     s = lambda v: str(v).strip("\x00 ").strip() if v else None
-    make, model = s(exif.get(0x010F)), s(exif.get(0x0110))
-    if make and model and model.lower().startswith(make.split()[0].lower()):
-        make = None  # "Canon" + "Canon EOS R6" -> "Canon EOS R6"
     return {
         "taken": s(sub.get(0x9003) or exif.get(0x0132)),  # "YYYY:MM:DD HH:MM:SS", camera clock
         "offset": s(sub.get(0x9011)),  # "+13:00" when the device knows its timezone (phones)
-        "camera": " ".join(x for x in (make, model) if x) or "unknown",
+        "camera": camera_name(s(exif.get(0x010F)), s(exif.get(0x0110))),
         "serial": s(sub.get(0xA431)),
         "lens": s(sub.get(0xA434)),
         "f": _num(sub.get(0x829D)),
@@ -189,11 +319,17 @@ def to_srgb(img: Image.Image) -> Image.Image:
     return img.convert("RGB")
 
 
-def make_previews(data: bytes, pid: str) -> dict:
+def make_previews(data: bytes, pid: str, known: dict | None = None) -> dict:
+    """`known`: metadata the source already has (Lightroom), used instead of the file's EXIF."""
     img = Image.open(io.BytesIO(data))
     meta = read_exif(img)
     img = to_srgb(ImageOps.exif_transpose(img))
     w, h = img.size
+    if known:
+        meta.update(known)
+        kw, kh = meta.pop("w", None), meta.pop("h", None)
+        if kw and kh:  # the original's size, turned the way the rendition is
+            w, h = (kw, kh) if (kw > kh) == (w > h) else (kh, kw)
     PREVIEWS.mkdir(parents=True, exist_ok=True)
     for name, edge, q in (("l", LARGE_EDGE, LARGE_Q), ("t", THUMB_EDGE, THUMB_Q)):
         out = img.copy()
@@ -210,13 +346,19 @@ def make_previews(data: bytes, pid: str) -> dict:
     return meta
 
 
-def ingest(source, cache: dict) -> dict:
-    items = list(source.list())
+def ingest(sources, cache: dict) -> dict:
+    items = []
+    for src in sources:
+        for it in src.list():
+            items.append({**it, "_src": src})
+    # Only the sources given this run can say a photo is gone: a Drive-only run keeps Lightroom photos.
+    scope = tuple(src.prefix for src in sources)
     seen = set()
     # A file uploaded again (or moved between folders) gets a new Drive ID but keeps its checksum:
     # reuse its previews instead of downloading it again.
     keys = {it["key"] for it in items}
-    gone = {v["checksum"]: k for k, v in cache.items() if k not in keys and v.get("checksum")}
+    gone = {v["checksum"]: k for k, v in cache.items()
+            if k.startswith(scope) and k not in keys and v.get("checksum")}
     for it in items:
         old = gone.pop(it["checksum"], None) if it["key"] not in cache and it["checksum"] else None
         if old:
@@ -227,7 +369,7 @@ def ingest(source, cache: dict) -> dict:
 
     def work(it):
         pid = hashlib.sha1(it["key"].encode()).hexdigest()[:12]
-        return pid, make_previews(source.read(it), pid)
+        return pid, make_previews(it["_src"].read(it), pid, it.get("meta"))
 
     # Download and encode a few at a time: Drive I/O and Pillow's resize/encode both release the GIL.
     with ThreadPoolExecutor(WORKERS) as pool:
@@ -244,7 +386,7 @@ def ingest(source, cache: dict) -> dict:
                                 "size": it["size"], "original": it["original"], **meta}
     for it in items:
         seen.add(it["key"])
-    for key in [k for k in cache if k not in seen]:
+    for key in [k for k in cache if k.startswith(scope) and k not in seen]:
         pid = cache.pop(key)["id"]
         for name in ("l", "t"):
             (PREVIEWS / f"{pid}-{name}.webp").unlink(missing_ok=True)
@@ -484,12 +626,19 @@ def main():
     src = ap.add_mutually_exclusive_group()
     src.add_argument("--drive", metavar="FOLDER_ID")
     src.add_argument("--local", metavar="DIR")
+    ap.add_argument("--lightroom", action="store_true", help="also pull the shared albums in config/lightroom.yaml")
     args = ap.parse_args()
 
+    sources = [DriveSource(args.drive)] if args.drive else [LocalSource(args.local)] if args.local else []
+    if args.lightroom:
+        albums = load_yaml("lightroom.yaml").get("albums") or {}
+        sources += [LightroomSource(str(person), url) for person, url in albums.items() if url]
+        if not albums:
+            print("--lightroom: no albums listed in config/lightroom.yaml")
+
     cache = json.loads(CACHE_FILE.read_text()) if CACHE_FILE.exists() else {}
-    if args.drive or args.local:
-        source = DriveSource(args.drive) if args.drive else LocalSource(args.local)
-        cache = ingest(source, cache)
+    if sources:
+        cache = ingest(sources, cache)
         CACHE_FILE.write_text(json.dumps(cache, indent=1, sort_keys=True) + "\n")
     else:
         print("no source given: re-placing cached photos only")

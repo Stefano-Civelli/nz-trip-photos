@@ -3,6 +3,7 @@
 Photos from our Nov 2026 South Island camper trip, shown day by day next to a map of where we were.
 
 - **Originals** live in a Google Drive folder. Add photos there with the Drive app; subfolders name the photographer (`Stefano/`, …).
+- **Or a Lightroom shared album**: list its public share link in `config/lightroom.yaml` under the photographer's name, then just add photos to that album in Lightroom. The build uses Lightroom's 2048 px rendition (edits included) and reads time, camera and GPS from the album, so keep metadata and location showing in the link's settings. Lightroom photos have no "Original" download.
 - **A GitHub Action** (hourly, on push, or with the *Run workflow* button) pulls new photos from Drive with a read-only service account, makes WebP previews, works out when and where each was taken, commits the results and deploys `site/` to GitHub Pages.
 - **The site** (`site/`) is plain HTML/JS: a justified photo grid per day, a Leaflet map that follows the day you're scrolling, and a PhotoSwipe lightbox with a link to the full-size original on Drive.
 
@@ -25,6 +26,7 @@ Camera clocks matter for 3–5. The build log lists every camera and suggests a 
 | `config/routes.json` | Road routes per day (from OSRM, fetched once by `tools/routes.py`). |
 | `config/cameras.yaml` | Camera clock settings. |
 | `config/overrides.yaml` | Fixes: time ranges spent off-plan, and per-photo position, time, hide. |
+| `config/lightroom.yaml` | Lightroom shared albums to pull photos from, by photographer. |
 | `build-cache.json` | What has been processed (checksums + EXIF). Generated. |
 | `site/p/` | Previews (`<id>-t.webp` thumbnails, `<id>-l.webp` 2048px). Generated. |
 
@@ -40,6 +42,6 @@ Camera clocks matter for 3–5. The build log lists every camera and suggests a 
 
 ```sh
 uv venv .venv && uv pip install -p .venv -r requirements.txt
-.venv/bin/python tools/build.py --local ~/Pictures/nz   # or --drive <id> with GDRIVE_SA_KEY set
+.venv/bin/python tools/build.py --local ~/Pictures/nz   # or --drive <id> with GDRIVE_SA_KEY set; add --lightroom for the albums
 python3 -m http.server -d site 8000
 ```

@@ -1,0 +1,9 @@
+# Lightroom shared albums the build pulls photos from, as `person: share link`. The person is who
+# the site says took them ("by Misha"), like a Drive subfolder, and their entry in cameras.yaml applies.
+#
+# In Lightroom, share the album as a public link (anyone with the link can view), and leave metadata and
+# location showing in the link's settings, or photos arrive without a time or GPS.
+# No Adobe login or API key is needed: the build reads the album the way a visitor would. Photos
+# added to (or edited in) the album appear on the next hourly build; photos removed from it disappear.
+albums:
+  Misha: https://adobe.ly/4jrfvAb
